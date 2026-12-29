@@ -1,12 +1,12 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>khanhdang. | bio</title>
-    <link rel="icon" type="image/x-icon" href="./images.ico">
-    <meta name="theme-color" content="#0b0b0b">
-    <meta name="description" content="khanhdang. — bio">
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;vi&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;khanhdang. | bio&lt;/title&gt;
+    &lt;link rel=&quot;icon&quot; type=&quot;image/x-icon&quot; href=&quot;./images.ico&quot;&gt;
+    &lt;meta name=&quot;theme-color&quot; content=&quot;#0b0b0b&quot;&gt;
+    &lt;meta name=&quot;description&quot; content=&quot;khanhdang. — bio&quot;&gt;
 
     <!-- FontAwesome & Google Fonts -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
@@ -87,17 +87,6 @@
             pointer-events: none;
             z-index: 2;
         }
-
-        #bgDragonCanvas {
-            position: fixed;
-            inset: 0;
-            width: 100vw;
-            height: 100vh;
-            pointer-events: none;
-            z-index: 3;
-            opacity: 0.78;
-        }
-
         #fxCanvas {
             position: fixed;
             inset: 0;
@@ -1017,8 +1006,8 @@
             }
         }
     </style>
-</head>
-<body>
+&lt;/head&gt;
+&lt;body&gt;
 
     <!-- MÀN HÌNH CLICK TO ENTER (NHẸ, MƯỢT) -->
     <div id="enterOverlay">
@@ -1029,15 +1018,13 @@
         </div>
     </div>
     <!-- VIDEO NỀN ĐỘNG -->
-    </div>
     <video id="bgVideo" autoplay muted loop playsinline webkit-playsinline preload="auto" class="bg-video">
-        <source src="https://r2.zyo.lol/background_dd1b897bd0d8.mp4" type="video/mp4">
+        <source src="https://r2.guns.lol/22a73018-e95e-4eeb-a679-6e1cb1abfc1f.mp4" type="video/mp4">
     </video>
     <div class="bg-overlay"></div>
 
-    <!-- CANVAS SAO PIXEL RƠI, RỒNG NỀN & HIỆU ỨNG CHUỘT -->
+    <!-- CANVAS SAO PIXEL RƠI & HIỆU ỨNG CHUỘT -->
     <canvas id="snowCanvas"></canvas>
-    <canvas id="bgDragonCanvas" aria-hidden="true"></canvas>
     <canvas id="fxCanvas"></canvas>
 
     <!-- YOUTUBE IFRAME ẨN -->
@@ -1202,7 +1189,6 @@
         let timerInterval = null;
         let activityStartedAt = null;
         let rawName = "khanhdang.";
-        let startAmbientDragon = null;
 
         /* ---------- BACKGROUND VIDEO ---------- */
         const bgVideo = document.getElementById("bgVideo");
@@ -1545,9 +1531,6 @@
             if (bgVideo && bgVideo.style.display !== "none") {
                 bgVideo.play().catch(() => {});
             }
-            if (typeof startAmbientDragon === "function") {
-                startAmbientDragon();
-            }
 
             scrambleText(displayNameEl, rawName);
             animateCount(document.getElementById("viewsCount"), BASE_VIEWS);
@@ -1668,597 +1651,6 @@
     </script>
 
     <script>
-        /* ---------- RỒNG THẦN TỰ BAY LƯỢN QUANH TRANG BIO CHÍNH (CHỈ CHẠY SAU KHI CLICK TO ENTER) ---------- */
-        (function initBioAmbientDragon() {
-            const canvas = document.getElementById("bgDragonCanvas");
-            if (!canvas) return;
-            const ctx = canvas.getContext("2d");
-
-            let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
-            function resize() {
-                w = window.innerWidth;
-                h = window.innerHeight;
-                canvas.width = Math.floor(w * dpr);
-                canvas.height = Math.floor(h * dpr);
-                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            }
-            resize();
-            window.addEventListener("resize", resize);
-
-            const SEG_COUNT = 62;
-            const SEG_LEN = 8.6;
-            const segments = [];
-            for (let i = 0; i < SEG_COUNT; i++) {
-                segments.push({ x: w * 0.12 - i * SEG_LEN, y: h * 0.2, angle: 0 });
-            }
-
-            let headVelX = 2.0, headVelY = 0;
-            let lastFrame = performance.now();
-            let started = false;
-            const mists = [];
-            const sparkles = [];
-
-            function bodyRadius(i) {
-                const t = i / (SEG_COUNT - 1);
-                if (i === 0) return 14;
-                if (t < 0.11) return 11 + Math.sin((t / 0.11) * Math.PI * 0.5) * 6.8;
-                return Math.max(1.2, 17.8 * Math.pow(1 - t, 1.12));
-            }
-
-            function drawSmoothCurve(pts, moveFirst) {
-                if (pts.length < 2) return;
-                if (moveFirst) ctx.moveTo(pts[0].x, pts[0].y);
-                else ctx.lineTo(pts[0].x, pts[0].y);
-                for (let i = 1; i < pts.length - 1; i++) {
-                    const mx = (pts[i].x + pts[i + 1].x) * 0.5;
-                    const my = (pts[i].y + pts[i + 1].y) * 0.5;
-                    ctx.quadraticCurveTo(pts[i].x, pts[i].y, mx, my);
-                }
-                const last = pts[pts.length - 1];
-                ctx.lineTo(last.x, last.y);
-            }
-
-            function drawFourStar(x, y, r, rot) {
-                ctx.save();
-                ctx.translate(x, y);
-                ctx.rotate(rot);
-                ctx.beginPath();
-                ctx.moveTo(0, -r * 1.5);
-                ctx.quadraticCurveTo(0, 0, r * 1.5, 0);
-                ctx.quadraticCurveTo(0, 0, 0, r * 1.5);
-                ctx.quadraticCurveTo(0, 0, -r * 1.5, 0);
-                ctx.quadraticCurveTo(0, 0, 0, -r * 1.5);
-                ctx.closePath();
-                ctx.fill();
-                ctx.restore();
-            }
-
-            function spawnMist(x, y, angle, size, alpha) {
-                if (mists.length > 55) mists.shift();
-                const back = angle + Math.PI + (Math.random() - 0.5) * 0.9;
-                mists.push({
-                    x, y,
-                    vx: Math.cos(back) * (0.25 + Math.random() * 0.55),
-                    vy: Math.sin(back) * (0.25 + Math.random() * 0.55) - 0.12,
-                    r: size,
-                    life: 1,
-                    decay: 0.008 + Math.random() * 0.009,
-                    alpha
-                });
-            }
-
-            function spawnSpark(x, y, r) {
-                if (sparkles.length > 65) sparkles.shift();
-                sparkles.push({
-                    x: x + (Math.random() - 0.5) * 18,
-                    y: y + (Math.random() - 0.5) * 18,
-                    vx: (Math.random() - 0.5) * 0.35,
-                    vy: -0.15 - Math.random() * 0.35,
-                    r,
-                    life: 1,
-                    decay: 0.012 + Math.random() * 0.014,
-                    rot: Math.random() * Math.PI
-                });
-            }
-
-            function drawSilkRibbon(seg, side, len, width, time, phase) {
-                const a = seg.angle + Math.PI + side * 0.42;
-                const nx = Math.cos(seg.angle + Math.PI * 0.5);
-                const ny = Math.sin(seg.angle + Math.PI * 0.5);
-                const w1 = Math.sin(time * 3.1 + phase) * 18;
-                const w2 = Math.cos(time * 2.5 + phase * 1.3) * 28;
-                const sx = seg.x + nx * side * bodyRadius(10) * 0.4;
-                const sy = seg.y + ny * side * bodyRadius(10) * 0.4;
-                const c1x = sx + Math.cos(a) * len * 0.35 + nx * (w1 + side * 14);
-                const c1y = sy + Math.sin(a) * len * 0.35 + ny * (w1 + side * 14);
-                const c2x = sx + Math.cos(a) * len * 0.72 + nx * (w2 - side * 10);
-                const c2y = sy + Math.sin(a) * len * 0.72 + ny * (w2 - side * 10);
-                const ex = sx + Math.cos(a) * len + nx * w2 * 0.5;
-                const ey = sy + Math.sin(a) * len + ny * w2 * 0.5;
-
-                const grad = ctx.createLinearGradient(sx, sy, ex, ey);
-                grad.addColorStop(0, "rgba(240, 246, 255, 0.52)");
-                grad.addColorStop(0.5, "rgba(195, 212, 232, 0.28)");
-                grad.addColorStop(1, "rgba(195, 212, 232, 0)");
-
-                ctx.save();
-                ctx.lineCap = "round";
-                ctx.strokeStyle = grad;
-                ctx.lineWidth = width;
-                ctx.shadowColor = "rgba(210, 228, 255, 0.55)";
-                ctx.shadowBlur = 10;
-                ctx.beginPath();
-                ctx.moveTo(sx, sy);
-                ctx.bezierCurveTo(c1x, c1y, c2x, c2y, ex, ey);
-                ctx.stroke();
-                ctx.restore();
-            }
-
-            function drawDragonLeg(seg, side, scale, time) {
-                const perp = seg.angle + side * (Math.PI * 0.58);
-                const sway = Math.sin(time * 2.4 + side * 1.6) * 0.14;
-                const sf = scale / 14;
-                const hipX = seg.x + Math.cos(perp) * scale * 0.52;
-                const hipY = seg.y + Math.sin(perp) * scale * 0.52;
-                const kneeA = perp + side * (0.42 + sway);
-                const kneeX = hipX + Math.cos(kneeA) * (24 * sf);
-                const kneeY = hipY + Math.sin(kneeA) * (24 * sf);
-                const footA = seg.angle + Math.PI + side * (0.55 - sway * 0.5);
-                const footX = kneeX + Math.cos(footA) * (20 * sf);
-                const footY = kneeY + Math.sin(footA) * (20 * sf);
-
-                ctx.save();
-                ctx.lineCap = "round";
-                ctx.lineJoin = "round";
-                ctx.shadowColor = "rgba(210, 228, 255, 0.65)";
-                ctx.shadowBlur = 14;
-
-                ctx.strokeStyle = "rgba(226, 234, 245, 0.85)";
-                ctx.lineWidth = Math.max(2.6, 5.2 * sf);
-                ctx.beginPath();
-                ctx.moveTo(hipX, hipY);
-                ctx.quadraticCurveTo(
-                    (hipX + kneeX) * 0.5 + Math.cos(perp) * 4,
-                    (hipY + kneeY) * 0.5 + Math.sin(perp) * 4,
-                    kneeX, kneeY
-                );
-                ctx.lineTo(footX, footY);
-                ctx.stroke();
-
-                ctx.strokeStyle = "rgba(255, 255, 255, 0.45)";
-                ctx.lineWidth = 1.6;
-                ctx.beginPath();
-                ctx.arc(footX, footY, 6.5 * sf, 0, Math.PI * 1.45);
-                ctx.stroke();
-
-                ctx.strokeStyle = "rgba(255, 255, 255, 0.92)";
-                ctx.lineWidth = 1.6;
-                for (let c = -1.5; c <= 1.5; c += 1) {
-                    const ca = footA + c * 0.36;
-                    ctx.beginPath();
-                    ctx.moveTo(footX, footY);
-                    ctx.quadraticCurveTo(
-                        footX + Math.cos(ca) * 7,
-                        footY + Math.sin(ca) * 7,
-                        footX + Math.cos(ca + c * 0.22) * 12.5,
-                        footY + Math.sin(ca + c * 0.22) * 12.5
-                    );
-                    ctx.stroke();
-                }
-                ctx.restore();
-            }
-
-            function drawSculptedHead(head, time) {
-                ctx.save();
-                ctx.translate(head.x, head.y);
-                ctx.rotate(head.angle);
-                if (Math.cos(head.angle) < 0) ctx.scale(1, -1);
-
-                ctx.lineCap = "round";
-                ctx.lineJoin = "round";
-
-                const maneBlades = [
-                    { y: -11, len: 42, ang: -0.38 },
-                    { y:  -5, len: 50, ang: -0.20 },
-                    { y:   1, len: 44, ang: -0.02 },
-                    { y:   7, len: 34, ang:  0.18 },
-                    { y:  12, len: 26, ang:  0.34 }
-                ];
-                ctx.shadowColor = "rgba(210, 228, 252, 0.65)";
-                ctx.shadowBlur = 14;
-                maneBlades.forEach((mb, idx) => {
-                    const sway = Math.sin(time * 3.4 + idx * 0.9) * 3.5;
-                    const mg = ctx.createLinearGradient(-4, mb.y, -4 - mb.len, mb.y + sway);
-                    mg.addColorStop(0, "rgba(242, 248, 255, 0.92)");
-                    mg.addColorStop(0.6, "rgba(182, 198, 220, 0.65)");
-                    mg.addColorStop(1, "rgba(148, 163, 184, 0.05)");
-                    ctx.fillStyle = mg;
-                    ctx.beginPath();
-                    ctx.moveTo(-4, mb.y - 4.5);
-                    ctx.quadraticCurveTo(
-                        -4 - mb.len * 0.52, mb.y - 8 + sway * 0.45,
-                        -4 - mb.len, mb.y + Math.sin(mb.ang) * mb.len + sway
-                    );
-                    ctx.quadraticCurveTo(
-                        -4 - mb.len * 0.44, mb.y + 5 + sway * 0.35,
-                        -6, mb.y + 5
-                    );
-                    ctx.closePath();
-                    ctx.fill();
-                });
-
-                for (let back = 1; back >= 0; back--) {
-                    const ox = back ? -7 : -3;
-                    const oy = back ? -13 : -10;
-                    const sc = back ? 0.85 : 1.08;
-                    const hg = ctx.createLinearGradient(ox, oy, ox - 48 * sc, oy - 22 * sc);
-                    hg.addColorStop(0, back ? "#d8bd84" : "#fff5d6");
-                    hg.addColorStop(0.55, back ? "#a8874a" : "#e2be76");
-                    hg.addColorStop(1, "rgba(175, 140, 74, 0.72)");
-                    ctx.strokeStyle = hg;
-                    ctx.shadowColor = "rgba(235, 200, 125, 0.75)";
-                    ctx.shadowBlur = back ? 6 : 12;
-
-                    ctx.lineWidth = back ? 2.6 : 3.5;
-                    ctx.beginPath();
-                    ctx.moveTo(ox, oy);
-                    ctx.bezierCurveTo(
-                        ox - 12 * sc, oy - 14 * sc,
-                        ox - 30 * sc, oy - 20 * sc,
-                        ox - 48 * sc, oy - 12 * sc
-                    );
-                    ctx.stroke();
-
-                    ctx.lineWidth = back ? 1.5 : 2.0;
-                    ctx.beginPath();
-                    ctx.moveTo(ox - 18 * sc, oy - 14 * sc);
-                    ctx.quadraticCurveTo(ox - 25 * sc, oy - 26 * sc, ox - 35 * sc, oy - 28 * sc);
-                    ctx.stroke();
-
-                    ctx.lineWidth = 1.4;
-                    ctx.beginPath();
-                    ctx.moveTo(ox - 31 * sc, oy - 17 * sc);
-                    ctx.quadraticCurveTo(ox - 38 * sc, oy - 25 * sc, ox - 45 * sc, oy - 24 * sc);
-                    ctx.stroke();
-                }
-
-                ctx.fillStyle = "rgba(148, 165, 190, 0.94)";
-                ctx.shadowColor = "rgba(195, 218, 248, 0.55)";
-                ctx.shadowBlur = 12;
-                ctx.beginPath();
-                ctx.moveTo(-6, 6.5);
-                ctx.lineTo(17, 13.5);
-                ctx.lineTo(29, 9.5);
-                ctx.lineTo(24, 6.8);
-                ctx.lineTo(6, 5.2);
-                ctx.lineTo(-6, 2.5);
-                ctx.closePath();
-                ctx.fill();
-
-                ctx.shadowBlur = 4;
-                ctx.fillStyle = "#ffffff";
-                ctx.beginPath();
-                ctx.moveTo(25, 7.6); ctx.lineTo(23.2, 3.0); ctx.lineTo(21.2, 7.2); ctx.closePath(); ctx.fill();
-                ctx.beginPath();
-                ctx.moveTo(27.5, -0.5); ctx.lineTo(25.2, 5.5); ctx.lineTo(22.8, 0); ctx.closePath(); ctx.fill();
-                ctx.beginPath();
-                ctx.moveTo(17.5, 0.8); ctx.lineTo(15.8, 4.8); ctx.lineTo(14.0, 1.2); ctx.closePath(); ctx.fill();
-
-                const skullGrad = ctx.createLinearGradient(36, -12, -16, 10);
-                skullGrad.addColorStop(0, "#ffffff");
-                skullGrad.addColorStop(0.45, "#dfe8f4");
-                skullGrad.addColorStop(0.85, "#96a6be");
-                skullGrad.addColorStop(1, "#5d6b82");
-                ctx.fillStyle = skullGrad;
-                ctx.shadowColor = "rgba(205, 224, 248, 0.78)";
-                ctx.shadowBlur = 22;
-
-                ctx.beginPath();
-                ctx.moveTo(38, -4.5);
-                ctx.lineTo(31, 1.6);
-                ctx.lineTo(11, 2.2);
-                ctx.lineTo(-4, 5.8);
-                ctx.lineTo(-15, 3.2);
-                ctx.lineTo(-11, -11);
-                ctx.lineTo(2, -14.8);
-                ctx.lineTo(11, -8.8);
-                ctx.lineTo(29, -8.0);
-                ctx.closePath();
-                ctx.fill();
-
-                ctx.strokeStyle = "rgba(255, 255, 255, 0.9)";
-                ctx.lineWidth = 1.4;
-                ctx.beginPath();
-                ctx.moveTo(35, -4.8);
-                ctx.lineTo(12, -7.2);
-                ctx.lineTo(2, -12.8);
-                ctx.stroke();
-
-                ctx.fillStyle = "rgba(248, 252, 255, 0.96)";
-                ctx.beginPath();
-                ctx.moveTo(10, -9.2);
-                ctx.lineTo(-2, -16.2);
-                ctx.lineTo(-8, -10.8);
-                ctx.closePath();
-                ctx.fill();
-
-                ctx.shadowBlur = 0;
-                ctx.fillStyle = "rgba(10, 15, 28, 0.95)";
-                ctx.beginPath();
-                ctx.moveTo(1.8, -8.8);
-                ctx.lineTo(11.8, -5.8);
-                ctx.lineTo(8.0, -3.2);
-                ctx.lineTo(1.0, -5.5);
-                ctx.closePath();
-                ctx.fill();
-
-                ctx.shadowColor = "#ffffff";
-                ctx.shadowBlur = 12;
-                ctx.fillStyle = "#e6f4ff";
-                ctx.beginPath();
-                ctx.moveTo(3.4, -7.6);
-                ctx.lineTo(10.0, -5.8);
-                ctx.lineTo(7.4, -4.1);
-                ctx.lineTo(2.6, -5.7);
-                ctx.closePath();
-                ctx.fill();
-
-                const w1 = Math.sin(time * 3.9) * 10;
-                const w2 = Math.cos(time * 2.9) * 18;
-                const wg = ctx.createLinearGradient(32, -2, -74, 18);
-                wg.addColorStop(0, "rgba(255, 255, 255, 0.95)");
-                wg.addColorStop(0.55, "rgba(205, 222, 242, 0.55)");
-                wg.addColorStop(1, "rgba(205, 222, 242, 0)");
-                ctx.strokeStyle = wg;
-                ctx.lineWidth = 1.75;
-                ctx.shadowColor = "rgba(210, 232, 255, 0.72)";
-                ctx.shadowBlur = 10;
-                ctx.beginPath();
-                ctx.moveTo(31, -2.5);
-                ctx.bezierCurveTo(12, 16 + w1 * 0.4, -26, 28 + w1, -74, 14 + w2);
-                ctx.stroke();
-
-                ctx.beginPath();
-                ctx.moveTo(32, -5.5);
-                ctx.bezierCurveTo(10, -18 - w1 * 0.3, -24, -30 - w1 * 0.8, -68, -22 - w2 * 0.7);
-                ctx.stroke();
-
-                ctx.shadowBlur = 0;
-                ctx.fillStyle = "rgba(18, 26, 40, 0.75)";
-                ctx.beginPath();
-                ctx.ellipse(31.2, -4.2, 1.8, 0.95, -0.35, 0, Math.PI * 2);
-                ctx.fill();
-
-                ctx.restore();
-            }
-
-            function render(now) {
-                const dt = Math.min(0.05, Math.max(0.008, (now - lastFrame) * 0.001));
-                lastFrame = now;
-                const stepScale = dt * 60;
-                const time = now * 0.001;
-
-                const padX = Math.min(w * 0.43, 560);
-                const padY = Math.min(h * 0.39, 310);
-                const cx = w * 0.5;
-                const cy = h * 0.5;
-                const targetX = cx + Math.sin(time * 0.29) * padX + Math.sin(time * 0.71) * 58;
-                const targetY = cy + Math.cos(time * 0.23) * padY + Math.sin(time * 0.57) * 44;
-
-                const head = segments[0];
-                const dx = targetX - head.x;
-                const dy = targetY - head.y;
-
-                headVelX = (headVelX + dx * 0.009 * stepScale) * Math.pow(0.89, stepScale);
-                headVelY = (headVelY + dy * 0.009 * stepScale) * Math.pow(0.89, stepScale);
-                const spd = Math.hypot(headVelX, headVelY);
-                const maxSpd = 6.4;
-                if (spd > maxSpd) {
-                    headVelX = (headVelX / spd) * maxSpd;
-                    headVelY = (headVelY / spd) * maxSpd;
-                }
-                head.x += headVelX * stepScale;
-                head.y += headVelY * stepScale;
-
-                if (spd > 0.15) {
-                    const va = Math.atan2(headVelY, headVelX);
-                    let diff = va - head.angle;
-                    while (diff > Math.PI) diff -= Math.PI * 2;
-                    while (diff < -Math.PI) diff += Math.PI * 2;
-                    head.angle += diff * Math.min(1, 0.11 * stepScale);
-                }
-
-                for (let i = 1; i < SEG_COUNT; i++) {
-                    const prev = segments[i - 1];
-                    const cur = segments[i];
-                    const a = Math.atan2(prev.y - cur.y, prev.x - cur.x);
-                    cur.angle = a;
-                    const t = i / (SEG_COUNT - 1);
-                    const wave = Math.sin(time * 2.9 - i * 0.24) * 0.65 * Math.sin(t * Math.PI);
-                    cur.x = prev.x - Math.cos(a) * SEG_LEN + Math.cos(a + Math.PI * 0.5) * wave;
-                    cur.y = prev.y - Math.sin(a) * SEG_LEN + Math.sin(a + Math.PI * 0.5) * wave;
-                }
-
-                const tail = segments[SEG_COUNT - 1];
-                if (Math.random() < 0.26) spawnMist(tail.x, tail.y, tail.angle, 14 + Math.random() * 18, 0.24);
-                if (Math.random() < 0.16) {
-                    const rs = segments[Math.floor(Math.random() * 34)];
-                    spawnMist(rs.x, rs.y, rs.angle, 10 + Math.random() * 14, 0.14);
-                }
-                if (Math.random() < 0.35) {
-                    const sp = segments[Math.floor(Math.random() * SEG_COUNT)];
-                    spawnSpark(sp.x, sp.y, 1.4 + Math.random() * 2.4);
-                }
-
-                ctx.clearRect(0, 0, w, h);
-
-                for (let i = mists.length - 1; i >= 0; i--) {
-                    const m = mists[i];
-                    m.x += m.vx * stepScale;
-                    m.y += m.vy * stepScale;
-                    m.r += 0.12 * stepScale;
-                    m.life -= m.decay * stepScale;
-                    if (m.life <= 0) { mists.splice(i, 1); continue; }
-                    const mg = ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, m.r);
-                    mg.addColorStop(0, `rgba(220, 232, 248, ${(m.alpha * m.life).toFixed(3)})`);
-                    mg.addColorStop(1, "rgba(220, 232, 248, 0)");
-                    ctx.fillStyle = mg;
-                    ctx.beginPath();
-                    ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
-                    ctx.fill();
-                }
-
-                drawSilkRibbon(segments[5], -1, 130, 2.2, time, 0);
-                drawSilkRibbon(segments[5], 1, 118, 2.0, time, 1.7);
-                drawSilkRibbon(segments[22], -1, 105, 1.7, time, 3.1);
-                drawSilkRibbon(segments[36], 1, 95, 1.5, time, 4.4);
-
-                drawDragonLeg(segments[12], -1, bodyRadius(12), time);
-                drawDragonLeg(segments[12], 1, bodyRadius(12), time);
-                drawDragonLeg(segments[35], -1, bodyRadius(35), time + 1.4);
-                drawDragonLeg(segments[35], 1, bodyRadius(35), time + 1.4);
-
-                const leftPts = [], rightPts = [];
-                for (let i = 0; i < SEG_COUNT; i++) {
-                    const s = segments[i];
-                    const r = bodyRadius(i);
-                    const px = Math.cos(s.angle + Math.PI * 0.5) * r;
-                    const py = Math.sin(s.angle + Math.PI * 0.5) * r;
-                    leftPts.push({ x: s.x + px, y: s.y + py });
-                    rightPts.push({ x: s.x - px, y: s.y - py });
-                }
-
-                ctx.save();
-                ctx.beginPath();
-                drawSmoothCurve(leftPts, true);
-                drawSmoothCurve(rightPts.slice().reverse(), false);
-                ctx.closePath();
-
-                const bodyGrad = ctx.createLinearGradient(head.x, head.y, tail.x, tail.y);
-                bodyGrad.addColorStop(0, "rgba(255, 255, 255, 0.96)");
-                bodyGrad.addColorStop(0.28, "rgba(218, 228, 240, 0.9)");
-                bodyGrad.addColorStop(0.62, "rgba(148, 163, 184, 0.68)");
-                bodyGrad.addColorStop(0.88, "rgba(110, 124, 148, 0.35)");
-                bodyGrad.addColorStop(1, "rgba(148, 163, 184, 0.04)");
-
-                ctx.fillStyle = bodyGrad;
-                ctx.shadowColor = "rgba(200, 220, 248, 0.55)";
-                ctx.shadowBlur = 22;
-                ctx.fill();
-
-                ctx.beginPath();
-                drawSmoothCurve(leftPts, true);
-                ctx.strokeStyle = "rgba(255, 255, 255, 0.45)";
-                ctx.lineWidth = 1.6;
-                ctx.stroke();
-                ctx.restore();
-
-                ctx.save();
-                ctx.lineCap = "round";
-                for (let i = 3; i < SEG_COUNT - 5; i++) {
-                    const s = segments[i];
-                    const t = i / (SEG_COUNT - 1);
-                    const r = bodyRadius(i);
-                    const alpha = Math.max(0.08, (1 - t) * 0.58);
-
-                    if (i % 2 === 0 && r > 3.6) {
-                        ctx.strokeStyle = `rgba(255, 255, 255, ${alpha.toFixed(2)})`;
-                        ctx.lineWidth = 1.25;
-                        ctx.beginPath();
-                        ctx.arc(s.x, s.y, r * 0.68, s.angle - 0.95, s.angle + 0.95);
-                        ctx.stroke();
-                    }
-
-                    if (i % 2 === 1 && r > 4.2) {
-                        ctx.strokeStyle = `rgba(24, 32, 48, ${(alpha * 0.52).toFixed(2)})`;
-                        ctx.lineWidth = 1.05;
-                        ctx.beginPath();
-                        ctx.arc(s.x, s.y, r * 0.5, s.angle + 1.9, s.angle + 4.38);
-                        ctx.stroke();
-                    }
-
-                    if (i % 3 === 0 && i < SEG_COUNT - 7) {
-                        const finLen = (1 - t) * 24 + 5;
-                        const sway = Math.sin(time * 3.8 - i * 0.34) * 0.24;
-                        const fa = s.angle + Math.PI + sway;
-                        ctx.fillStyle = `rgba(232, 240, 252, ${(alpha * 0.58).toFixed(2)})`;
-                        ctx.beginPath();
-                        ctx.moveTo(s.x, s.y);
-                        ctx.quadraticCurveTo(
-                            s.x + Math.cos(fa + 0.38) * finLen * 0.6,
-                            s.y + Math.sin(fa + 0.38) * finLen * 0.6,
-                            s.x + Math.cos(fa) * finLen,
-                            s.y + Math.sin(fa) * finLen
-                        );
-                        ctx.quadraticCurveTo(
-                            s.x + Math.cos(fa - 0.32) * finLen * 0.45,
-                            s.y + Math.sin(fa - 0.32) * finLen * 0.45,
-                            s.x - Math.cos(s.angle) * 6,
-                            s.y - Math.sin(s.angle) * 6
-                        );
-                        ctx.closePath();
-                        ctx.fill();
-                    }
-                }
-                ctx.restore();
-
-                ctx.save();
-                const ta = tail.angle + Math.PI;
-                for (let f = -2; f <= 2; f++) {
-                    const spread = f * 0.26;
-                    const wave = Math.sin(time * 4.2 + f * 1.1) * 14;
-                    const len = f === 0 ? 58 : (Math.abs(f) === 1 ? 42 : 28);
-                    const ex = tail.x + Math.cos(ta + spread) * len + Math.cos(ta + Math.PI * 0.5) * wave;
-                    const ey = tail.y + Math.sin(ta + spread) * len + Math.sin(ta + Math.PI * 0.5) * wave;
-                    const tg = ctx.createLinearGradient(tail.x, tail.y, ex, ey);
-                    tg.addColorStop(0, "rgba(240, 246, 255, 0.72)");
-                    tg.addColorStop(1, "rgba(210, 224, 242, 0)");
-                    ctx.strokeStyle = tg;
-                    ctx.lineWidth = f === 0 ? 5 : (Math.abs(f) === 1 ? 3 : 1.7);
-                    ctx.lineCap = "round";
-                    ctx.shadowColor = "rgba(205, 225, 252, 0.65)";
-                    ctx.shadowBlur = 12;
-                    ctx.beginPath();
-                    ctx.moveTo(tail.x, tail.y);
-                    ctx.quadraticCurveTo(
-                        tail.x + Math.cos(ta + spread * 0.45) * len * 0.5,
-                        tail.y + Math.sin(ta + spread * 0.45) * len * 0.5,
-                        ex, ey
-                    );
-                    ctx.stroke();
-                }
-                ctx.restore();
-
-                for (let i = sparkles.length - 1; i >= 0; i--) {
-                    const s = sparkles[i];
-                    s.x += s.vx * stepScale;
-                    s.y += s.vy * stepScale;
-                    s.rot += 0.02 * stepScale;
-                    s.life -= s.decay * stepScale;
-                    if (s.life <= 0) { sparkles.splice(i, 1); continue; }
-                    ctx.save();
-                    ctx.globalAlpha = s.life * 0.85;
-                    ctx.fillStyle = "#ffffff";
-                    ctx.shadowColor = "rgba(210, 232, 255, 0.9)";
-                    ctx.shadowBlur = 8;
-                    drawFourStar(s.x, s.y, s.r * s.life, s.rot);
-                    ctx.restore();
-                }
-
-                drawSculptedHead(head, time);
-                requestAnimationFrame(render);
-            }
-
-            startAmbientDragon = () => {
-                if (started) return;
-                started = true;
-                lastFrame = performance.now();
-                requestAnimationFrame(render);
-            };
-        })();
-    </script>
-
-    <script>
         /* ---------- CHUYỂN ĐỘNG CHỮ NHẸ (CHỈ TRANSFORM + OPACITY, KHÔNG LAG) ---------- */
         (function initLightEnterLetters() {
             const container = document.getElementById("enterJump");
@@ -2303,5 +1695,5 @@
             }
         })();
     </script>
-</body>
-</html>
+&lt;/body&gt;
+&lt;/html&gt;
