@@ -1,0 +1,2307 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>khanhdang. | bio</title>
+    <link rel="icon" type="image/x-icon" href="./images.ico">
+    <meta name="theme-color" content="#0b0b0b">
+    <meta name="description" content="khanhdang. — bio">
+
+    <!-- FontAwesome & Google Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=JetBrains+Mono:wght@400;600&family=Poppins:wght@300;400;500;600;700&family=Great+Vibes&family=Vampiro+One&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --name-color: #ffffff;
+            --desc-color: #cbd5e1;
+            --glass-bg: rgba(6, 8, 14, 0.14);
+            --glass-bg-hover: rgba(10, 14, 24, 0.24);
+            --glass-border: rgba(255, 255, 255, 0.18);
+            --glass-border-hover: rgba(255, 255, 255, 0.36);
+            --glow-white: 0 0 18px rgba(255, 255, 255, 0.55);
+            --radius-lg: 22px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* CON TRỎ CHUỘT CHUẨN GỐC */
+        html, body, * {
+            cursor: url("https://r2.zyo.lol/cursor_5bc26070adfa.webp") 16 16, auto !important;
+        }
+
+        a, button, .audio-control, .like-pill, .disc-wrapper, .progress-container, .social-btn, #enterOverlay, .tilt-card {
+            cursor: url("https://r2.zyo.lol/cursor_5bc26070adfa.webp") 16 16, pointer !important;
+        }
+
+        ::selection {
+            background: #ffffff;
+            color: #050505;
+        }
+
+        html {
+            background: #050505;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            background: transparent;
+            color: #ffffff;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ---------------- VIDEO NỀN & LỚP HIỆU ỨNG (Z-INDEX DƯƠNG ĐỂ KHÔNG BỊ CHÌM) ---------------- */
+        .bg-video {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            object-fit: cover;
+            object-position: center;
+            z-index: 0;
+            pointer-events: none;
+            background: #050505;
+        }
+
+        .bg-overlay {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at 70% 45%, rgba(15, 23, 42, 0.02), rgba(5, 5, 10, 0.14));
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        #snowCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        #bgDragonCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 3;
+            opacity: 0.78;
+        }
+
+        #fxCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        /* ---------------- MÀN HÌNH CLICK TO ENTER (TỐI ƯU NHẸ, KHÔNG LAG) ---------------- */
+        #enterOverlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 5, 8, 0.92);
+            z-index: 99999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.45s ease, visibility 0.45s ease;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        #enterOverlay.hide {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .enter-stage {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .enter-jump {
+            display: inline-flex;
+            align-items: baseline;
+            justify-content: center;
+            flex-wrap: nowrap;
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(54px, 9.2vw, 90px);
+            font-weight: 400;
+            line-height: 1.15;
+            color: #ffffff;
+            letter-spacing: 1.5px;
+        }
+
+        .enter-char {
+            display: inline-block;
+            opacity: 0;
+            text-shadow: 0 0 14px rgba(255, 255, 255, 0.45);
+            transform: translate3d(var(--fx, 0px), var(--fy, -40px), 0) rotate(var(--r, 0deg)) scale(0.85);
+            animation: charGlideIn 1.05s cubic-bezier(0.18, 0.92, 0.28, 1) var(--d, 0s) forwards;
+            will-change: transform, opacity;
+            transition: transform 0.18s ease;
+        }
+
+        .enter-char:hover {
+            transform: translate3d(0, -6px, 0) scale(1.1);
+        }
+
+        .enter-char.is-space {
+            width: 0.34em;
+            opacity: 1;
+            animation: none;
+            transform: none;
+        }
+
+        @keyframes charGlideIn {
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+            }
+        }
+
+        .enter-divider {
+            width: min(36vw, 180px);
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+        }
+
+        .enter-sub {
+            font-size: 12px;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.65);
+        }
+
+        /* ---------------- THANH ĐIỀU KHIỂN ÂM LƯỢNG & TIM GÓC TRÁI ---------------- */
+        .top-controls {
+            position: fixed;
+            top: 22px;
+            left: 22px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 100;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: all 0.6s ease 0.2s;
+        }
+
+        body.entered .top-controls {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .audio-control {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border: 1px solid var(--glass-border);
+            border-radius: 999px;
+            padding: 8px 14px;
+            height: 44px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+        }
+
+        .audio-control:hover {
+            border-color: var(--glass-border-hover);
+            background: var(--glass-bg-hover);
+        }
+
+        .audio-btn {
+            background: none;
+            border: none;
+            color: #ffffff;
+            font-size: 16px;
+            width: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s;
+        }
+
+        .audio-btn:hover {
+            transform: scale(1.15);
+        }
+
+        .volume-slider {
+            width: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: width 0.35s ease, opacity 0.25s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .audio-control:hover .volume-slider,
+        .audio-control:focus-within .volume-slider {
+            width: 78px;
+            opacity: 1;
+        }
+
+        .volume-slider input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 4px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.25);
+            outline: none;
+        }
+
+        .volume-slider input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ffffff;
+            box-shadow: 0 0 8px rgba(255, 255, 255, 0.9);
+        }
+
+        .like-pill {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--glass-bg);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border: 1px solid var(--glass-border);
+            color: #ffffff;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+        }
+
+        .like-pill:hover {
+            transform: scale(1.08);
+            border-color: var(--glass-border-hover);
+            background: var(--glass-bg-hover);
+        }
+
+        .like-pill.liked {
+            color: #ef4444;
+            border-color: rgba(239, 68, 68, 0.55);
+            box-shadow: 0 0 18px rgba(239, 68, 68, 0.35);
+        }
+
+        /* ---------------- BỐ CỤC LOCK-SCREEN 2 CỘT ---------------- */
+        .page-wrap {
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 80px 24px 86px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .lock-layout {
+            width: 100%;
+            max-width: 1260px;
+            display: grid;
+            grid-template-columns: 1.05fr 1fr;
+            gap: 64px;
+            padding: 0 28px;
+            align-items: center;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px) scale(0.98);
+            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        body.entered .reveal {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .delay-1 { transition-delay: 0.08s; }
+        .delay-2 { transition-delay: 0.18s; }
+        .delay-3 { transition-delay: 0.28s; }
+        .delay-4 { transition-delay: 0.38s; }
+
+        /* ---------------- CỘT TRÁI: ĐỒNG HỒ VAMPIRO ONE ---------------- */
+        .lock-left {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            user-select: none;
+            z-index: 1;
+        }
+
+        .lock-left::before {
+            content: "";
+            position: absolute;
+            inset: -38px -56px -28px -56px;
+            background: radial-gradient(ellipse at center, rgba(6, 10, 20, 0.52) 0%, rgba(6, 10, 20, 0.24) 48%, transparent 76%);
+            filter: blur(18px);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .hero-date {
+            font-family: 'Vampiro One', cursive;
+            font-size: clamp(22px, 2.8vw, 32px);
+            font-weight: 400;
+            letter-spacing: 1px;
+            color: #f3f6fb;
+            -webkit-text-stroke: 1.1px rgba(8, 12, 24, 0.78);
+            paint-order: stroke fill;
+            text-shadow:
+                0 2px 5px rgba(0, 0, 0, 0.95),
+                0 4px 18px rgba(0, 0, 0, 0.85),
+                0 0 14px rgba(255, 255, 255, 0.35);
+            margin-bottom: 6px;
+        }
+
+        .hero-clock {
+            display: inline-flex;
+            align-items: baseline;
+            justify-content: center;
+            gap: 8px;
+            font-family: 'Vampiro One', cursive;
+            font-size: clamp(92px, 13vw, 158px);
+            font-weight: 400;
+            line-height: 0.94;
+            color: #ffffff;
+            -webkit-text-stroke: 2.2px rgba(8, 12, 24, 0.78);
+            paint-order: stroke fill;
+            text-shadow:
+                0 4px 10px rgba(0, 0, 0, 0.95),
+                0 8px 28px rgba(0, 0, 0, 0.82),
+                0 0 22px rgba(255, 255, 255, 0.55);
+            margin-bottom: 28px;
+            letter-spacing: 1.5px;
+        }
+
+        .hero-sec {
+            font-size: clamp(28px, 3.6vw, 44px);
+            color: #e5ecf7;
+            letter-spacing: 1px;
+            opacity: 0.92;
+            min-width: 1.55em;
+            text-align: left;
+            -webkit-text-stroke: 1.4px rgba(8, 12, 24, 0.82);
+            paint-order: stroke fill;
+            text-shadow:
+                0 2px 6px rgba(0, 0, 0, 0.95),
+                0 4px 16px rgba(0, 0, 0, 0.82),
+                0 0 14px rgba(255, 255, 255, 0.45);
+        }
+
+        .owner-block {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .avatar-box {
+            position: relative;
+            width: 142px;
+            height: 142px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .avatar-img {
+            width: 108px;
+            height: 108px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(255, 255, 255, 0.45);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 22px rgba(255, 255, 255, 0.25);
+        }
+
+        .avatar-deco {
+            position: absolute;
+            inset: 0;
+            width: 142px;
+            height: 142px;
+            pointer-events: none;
+            display: none;
+        }
+
+        .status-dot-main {
+            position: absolute;
+            bottom: 14px;
+            right: 16px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #747f8d;
+            border: 3px solid #0b0f19;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.6);
+            transition: background 0.3s;
+        }
+
+        .name-row {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .hero-name {
+            font-family: 'Cinzel', serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--name-color);
+            text-decoration: none;
+            letter-spacing: 1px;
+            -webkit-text-stroke: 1.2px rgba(8, 12, 24, 0.8);
+            paint-order: stroke fill;
+            text-shadow:
+                0 2px 6px rgba(0, 0, 0, 0.95),
+                0 5px 18px rgba(0, 0, 0, 0.82),
+                0 0 18px rgba(255, 255, 255, 0.48);
+            transition: transform 0.25s ease, text-shadow 0.25s ease;
+        }
+
+        .hero-name:hover {
+            transform: scale(1.04);
+            text-shadow:
+                0 2px 6px rgba(0, 0, 0, 0.95),
+                0 5px 18px rgba(0, 0, 0, 0.82),
+                0 0 26px rgba(255, 255, 255, 0.9);
+        }
+
+        .badge-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 16px;
+            color: #ffffff;
+        }
+
+        .badge-icon {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            filter: drop-shadow(0 0 7px rgba(255, 255, 255, 0.75));
+            transition: transform 0.25s ease;
+        }
+
+        .badge-icon:hover {
+            transform: translateY(-2px) scale(1.2);
+        }
+
+        .badge-icon::after {
+            content: attr(data-tip);
+            position: absolute;
+            bottom: calc(100% + 8px);
+            left: 50%;
+            transform: translateX(-50%) scale(0.85);
+            background: rgba(10, 12, 18, 0.92);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            font-size: 11px;
+            padding: 3px 9px;
+            border-radius: 7px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.2s ease;
+        }
+
+        .badge-icon:hover::after {
+            opacity: 1;
+            transform: translateX(-50%) scale(1);
+        }
+
+        .bio-tagline {
+            font-size: 14px;
+            color: var(--desc-color);
+            letter-spacing: 0.4px;
+            text-shadow: 0 0 14px rgba(255, 255, 255, 0.3);
+            margin-top: 2px;
+        }
+
+        .social-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .social-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border: 1px solid var(--glass-border);
+            color: #ffffff;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+        }
+
+        .social-btn:hover {
+            transform: translateY(-4px) scale(1.06);
+            background: rgba(255, 255, 255, 0.14);
+            border-color: rgba(255, 255, 255, 0.65);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.35);
+        }
+
+        /* ---------------- CỘT PHẢI: WIDGET FEED ---------------- */
+        .lock-feed {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            width: 100%;
+            max-width: 540px;
+            justify-self: end;
+            perspective: 1000px;
+        }
+
+        .tilt-card {
+            width: 100%;
+            background: rgba(6, 8, 14, 0.52);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            border-radius: 26px;
+            padding: 28px 30px;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+            transition: border-color 0.3s ease, background 0.3s ease, transform 0.25s cubic-bezier(0.03, 0.98, 0.52, 0.99), box-shadow 0.3s ease;
+            transform-style: preserve-3d;
+            will-change: transform;
+        }
+
+        .tilt-card:hover {
+            border-color: rgba(255, 255, 255, 0.42);
+            background: rgba(10, 14, 24, 0.64);
+            box-shadow: 0 18px 44px rgba(0, 0, 0, 0.58), 0 0 22px rgba(255, 255, 255, 0.12);
+        }
+
+        /* 1. MUSIC PLAYER CARD */
+        .music-head {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+
+        .disc-wrapper {
+            width: 78px;
+            height: 78px;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .disc-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 0 16px rgba(255, 255, 255, 0.2);
+            animation: spin 8s linear infinite;
+            animation-play-state: paused;
+        }
+
+        .disc-img.playing {
+            animation-play-state: running;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .music-meta {
+            flex: 1;
+            min-width: 0;
+            text-align: left;
+        }
+
+        .music-title {
+            font-family: 'Cinzel', 'Poppins', serif;
+            font-size: 21px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            background: linear-gradient(90deg, #e2e8f0 0%, #ffffff 45%, #f8fafc 60%, #cbd5e1 100%);
+            background-size: 220% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: titleShine 4.5s linear infinite;
+            filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 10px rgba(0, 0, 0, 0.75));
+        }
+
+        @keyframes titleShine {
+            0% { background-position: 0% center; }
+            100% { background-position: 220% center; }
+        }
+
+        .music-subtitle {
+            font-size: 12px;
+            color: #e2e8f0;
+            margin-top: 2px;
+            opacity: 0.95;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.88);
+        }
+
+        .eq-bars {
+            display: flex;
+            align-items: flex-end;
+            gap: 3px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+
+        .eq-bars span {
+            width: 3px;
+            height: 5px;
+            background: #ffffff;
+            border-radius: 99px;
+            opacity: 0.7;
+            transition: height 0.2s;
+        }
+
+        .eq-bars.playing span {
+            animation: eqBounce 0.9s ease-in-out infinite alternate;
+        }
+
+        .eq-bars.playing span:nth-child(2) { animation-delay: 0.15s; }
+        .eq-bars.playing span:nth-child(3) { animation-delay: 0.3s; }
+        .eq-bars.playing span:nth-child(4) { animation-delay: 0.45s; }
+
+        @keyframes eqBounce {
+            0% { height: 4px; opacity: 0.5; }
+            100% { height: 18px; opacity: 1; }
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.16);
+            border-radius: 999px;
+            position: relative;
+            overflow: visible;
+        }
+
+        .progress-bar {
+            width: 0%;
+            height: 100%;
+            background: #ffffff;
+            border-radius: 999px;
+            position: relative;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+        }
+
+        .progress-bar::after {
+            content: '';
+            position: absolute;
+            right: -5px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 11px;
+            height: 11px;
+            background: #ffffff;
+            border-radius: 50%;
+            box-shadow: 0 0 8px rgba(255, 255, 255, 0.95);
+        }
+
+        .time-row {
+            display: flex;
+            justify-content: space-between;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.88);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: #cbd5e1;
+            margin: 8px 0 10px;
+        }
+
+        .player-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .ctl-btn {
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 19px;
+            transition: transform 0.2s, color 0.2s;
+        }
+
+        .ctl-btn:hover {
+            transform: scale(1.2);
+            color: #fff;
+        }
+
+        .ctl-play {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #fff;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .ctl-play:hover {
+            background: #ffffff;
+            color: #050505;
+            transform: scale(1.08);
+            box-shadow: 0 0 18px rgba(255, 255, 255, 0.65);
+        }
+
+        /* 2. DISCORD PRESENCE CARD */
+        .discord-card {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-align: left;
+        }
+
+        .dc-avatar-wrap {
+            position: relative;
+            width: 78px;
+            height: 78px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .dc-avatar {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(255, 255, 255, 0.42);
+        }
+
+        .dc-deco {
+            position: absolute;
+            inset: 0;
+            width: 78px;
+            height: 78px;
+            pointer-events: none;
+            display: none;
+        }
+
+        .dc-status-dot {
+            position: absolute;
+            bottom: 4px;
+            right: 4px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #747f8d;
+            border: 2.5px solid #0f172a;
+        }
+
+        .dc-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .dc-top {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dc-name {
+            font-size: 19px;
+            font-weight: 600;
+            color: #ffffff;
+            text-decoration: none;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.92);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .dc-name:hover {
+            text-decoration: underline;
+        }
+
+        .dc-tag {
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            padding: 2px 6px;
+            border-radius: 5px;
+            background: rgba(88, 101, 242, 0.78);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            color: #fff;
+            flex-shrink: 0;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+        }
+
+        .dc-activity {
+            font-size: 14.5px;
+            color: #f1f5f9;
+            margin-top: 2px;
+            text-shadow: 0 1px 5px rgba(0, 0, 0, 0.9);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .dc-meta {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12.5px;
+            color: #e2e8f0;
+            opacity: 0.95;
+            margin-top: 3px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.88);
+        }
+
+        /* ---------------- FOOTER STATS BAR ---------------- */
+        .footer-bar {
+            position: fixed;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            margin: 0 auto;
+            width: fit-content;
+            max-width: calc(100vw - 24px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border: 1px solid var(--glass-border);
+            border-radius: 999px;
+            padding: 9px 22px;
+            font-size: 12.5px;
+            color: #f1f5f9;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+            z-index: 40;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+            white-space: nowrap;
+        }
+
+        .stat-item {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .stat-item i {
+            color: #ffffff;
+            font-size: 12px;
+        }
+
+        .stat-loc {
+            padding: 0 14px;
+            border-left: 1px solid rgba(255, 255, 255, 0.16);
+            border-right: 1px solid rgba(255, 255, 255, 0.16);
+            font-weight: 500;
+        }
+
+        /* TOAST NOTIFICATION */
+        .toast {
+            position: fixed;
+            bottom: 72px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: rgba(15, 23, 42, 0.86);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: #fff;
+            padding: 8px 18px;
+            border-radius: 999px;
+            font-size: 13px;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            z-index: 10000;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        #yt-player-container {
+            position: fixed;
+            width: 1px;
+            height: 1px;
+            opacity: 0;
+            pointer-events: none;
+            left: -9999px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .page-wrap {
+                padding: 86px 16px 90px;
+            }
+            .lock-layout {
+                grid-template-columns: 1fr;
+                max-width: 480px;
+                gap: 32px;
+                padding: 0 8px;
+            }
+            .lock-feed {
+                justify-self: center;
+                max-width: 100%;
+            }
+            .hero-clock {
+                font-size: 82px;
+                margin-bottom: 20px;
+                gap: 5px;
+            }
+            .hero-sec {
+                font-size: 26px;
+            }
+            .footer-bar {
+                gap: 12px;
+                padding: 7px 14px;
+                font-size: 11.5px;
+            }
+            .stat-loc {
+                padding: 0 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- MÀN HÌNH CLICK TO ENTER (NHẸ, MƯỢT) -->
+    <div id="enterOverlay">
+        <div class="enter-stage">
+            <div id="enterJump" class="enter-jump" aria-label="click to enter">click to enter</div>
+            <div class="enter-divider"></div>
+            <div class="enter-sub">khanhdang.</div>
+        </div>
+    </div>
+    <!-- VIDEO NỀN ĐỘNG -->
+    </div>
+    <video id="bgVideo" autoplay muted loop playsinline webkit-playsinline preload="auto" class="bg-video">
+        <source src="https://r2.zyo.lol/background_dd1b897bd0d8.mp4" type="video/mp4">
+    </video>
+    <div class="bg-overlay"></div>
+
+    <!-- CANVAS SAO PIXEL RƠI, RỒNG NỀN & HIỆU ỨNG CHUỘT -->
+    <canvas id="snowCanvas"></canvas>
+    <canvas id="bgDragonCanvas" aria-hidden="true"></canvas>
+    <canvas id="fxCanvas"></canvas>
+
+    <!-- YOUTUBE IFRAME ẨN -->
+    <div id="yt-player-container">
+        <div id="player"></div>
+    </div>
+
+    <!-- THANH ĐIỀU KHIỂN ÂM LƯỢNG & TIM -->
+    <div class="top-controls">
+        <div class="audio-control">
+            <button class="audio-btn" id="audioBtn" title="Bật/Tắt nhạc">
+                <i id="audioIcon" class="fa-solid fa-volume-high"></i>
+            </button>
+            <div class="volume-slider">
+                <input type="range" id="volRange" min="0" max="100" value="80" title="Âm lượng">
+            </div>
+        </div>
+        <button class="like-pill" id="topLikeBtn" title="Thả tim">
+            <i class="fa-regular fa-heart"></i>
+        </button>
+    </div>
+
+    <!-- NỘI DUNG CHÍNH 2 CỘT -->
+    <main class="page-wrap">
+        <div class="lock-layout">
+
+            <!-- CỘT TRÁI: CLOCK HERO VAMPIRO ONE + PROFILE -->
+            <section class="lock-left">
+                <div class="hero-date reveal delay-1" id="heroDate">Thursday, December 17</div>
+                <div class="hero-clock reveal delay-1" id="heroClock"><span id="heroTimeMain">7:40</span><span class="hero-sec" id="heroSec">00</span></div>
+
+                <div class="owner-block reveal delay-2">
+                    <div class="avatar-box">
+                        <img class="avatar-img" id="userAvatar" src="./images.ico" alt="khanhdang.">
+                        <img class="avatar-deco" id="userFrame" src="" alt="Decoration">
+                        <div class="status-dot-main" id="mainStatusDot"></div>
+                    </div>
+
+                    <div class="name-row">
+                        <a href="https://discord.com/users/1514256094090760322" target="_blank" rel="noopener noreferrer" class="hero-name" id="displayName">khanhdang.</a>
+                        <div class="badge-row">
+                            <span class="badge-icon" data-tip="Đồng Nai, VN"><i class="fa-solid fa-crown"></i></span>
+                            <span class="badge-icon" data-tip="Verified"><i class="fa-solid fa-certificate"></i></span>
+                            <span class="badge-icon" data-tip="Music Lover"><i class="fa-solid fa-headphones"></i></span>
+                            <span class="badge-icon" data-tip="Samurai"><i class="fa-solid fa-moon"></i></span>
+                            <span class="badge-icon" data-tip="Booster"><i class="fa-solid fa-bolt"></i></span>
+                        </div>
+                    </div>
+
+                    <p class="bio-tagline" id="bioTagline">Chan Bố M đi</p>
+                </div>
+
+                <div class="social-row reveal delay-3">
+                    <button type="button" class="social-btn" id="copyDiscordBtn" title="Copy Discord ID">
+                        <i class="fa-brands fa-discord"></i>
+                    </button>
+                    <a href="https://www.tiktok.com/@ngkhdang123" target="_blank" rel="noopener noreferrer" class="social-btn" title="TikTok">
+                        <i class="fa-brands fa-tiktok"></i>
+                    </a>
+                    <a href="https://discord.gg/qCnnQtG8Ac" target="_blank" rel="noopener noreferrer" class="social-btn" title="Discord Server">
+                        <i class="fa-solid fa-link"></i>
+                    </a>
+                    <a href="#" target="_blank" rel="noopener noreferrer" class="social-btn" title="Website">
+                        <i class="fa-solid fa-globe"></i>
+                    </a>
+                </div>
+            </section>
+
+            <!-- CỘT PHẢI: WIDGET FEED -->
+            <section class="lock-feed">
+
+                <!-- WIDGET 1: MUSIC PLAYER -->
+                <div class="tilt-card reveal delay-2">
+                    <div class="music-head">
+                        <div class="disc-wrapper" id="discWrapper" title="Phát/Tạm dừng">
+                            <img src="https://mic.mediacdn.vn/Upload_Moi/1-1-thuoc-la-.jpg" id="discImg" class="disc-img" alt="NKD chill music">
+                        </div>
+                        <div class="music-meta">
+                            <div class="music-title">NKD · Chill Music</div>
+                            <div class="music-subtitle" id="musicStateText">Nhấn để phát nhạc</div>
+                        </div>
+                        <div class="eq-bars" id="eqBars">
+                            <span></span><span></span><span></span><span></span>
+                        </div>
+                    </div>
+
+                    <div class="progress-container" id="progressContainer">
+                        <div class="progress-bar" id="progressBar"></div>
+                    </div>
+                    <div class="time-row">
+                        <span id="curTime">00:00</span>
+                        <span id="totTime">00:00</span>
+                    </div>
+
+                    <div class="player-controls">
+                        <button class="ctl-btn" id="heartBtn" title="Yêu thích">
+                            <i class="fa-regular fa-heart"></i>
+                        </button>
+                        <button class="ctl-btn" id="prevBtn" title="Tua lại 10s">
+                            <i class="fa-solid fa-backward-step"></i>
+                        </button>
+                        <button class="ctl-play" id="playPauseBtn" title="Phát/Tạm dừng">
+                            <i id="playPauseIcon" class="fa-solid fa-play"></i>
+                        </button>
+                        <button class="ctl-btn" id="nextBtn" title="Tua tới 10s">
+                            <i class="fa-solid fa-forward-step"></i>
+                        </button>
+                        <button class="ctl-btn" id="muteMiniBtn" title="Tắt/Bật tiếng">
+                            <i id="muteMiniIcon" class="fa-solid fa-volume-high"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- WIDGET 2: DISCORD PRESENCE LIVE (LANYARD) -->
+                <div class="tilt-card reveal delay-3">
+                    <div class="discord-card">
+                        <div class="dc-avatar-wrap">
+                            <img id="smallAvatar" class="dc-avatar" src="./images.ico" alt="Discord">
+                            <img id="smallFrame" class="dc-deco" src="" alt="Decoration">
+                            <div id="statusDot" class="dc-status-dot"></div>
+                        </div>
+                        <div class="dc-info">
+                            <div class="dc-top">
+                                <a href="https://discord.com/users/1514256094090760322" target="_blank" rel="noopener noreferrer" class="dc-name" id="statusUsername">khanhdang.</a>
+                                <span class="dc-tag">DISCORD</span>
+                            </div>
+                            <div class="dc-activity" id="discordActivity">Chan Bố M đi</div>
+                            <div class="dc-meta">
+                                <span><i class="fa-solid fa-id-card"></i> 1514256094090760322</span>
+                                <span id="activityTimer" style="display:none;"><i class="fa-regular fa-clock"></i> <span id="elapsedTime">00:00:00</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+        </div>
+    </main>
+
+    <!-- FOOTER BAR -->
+    <footer class="footer-bar reveal delay-4">
+        <span class="stat-item"><i class="fa-regular fa-eye"></i> <span id="viewsCount">367</span></span>
+        <span class="stat-item stat-loc"><i class="fa-solid fa-location-dot"></i> Đồng Nai, Việt Nam</span>
+        <span class="stat-item"><i class="fa-solid fa-heart"></i> <span id="likesCount">89</span></span>
+    </footer>
+
+    <div class="toast" id="toast">Đã sao chép!</div>
+
+    <!-- YOUTUBE IFRAME API -->
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script>
+        const DISCORD_ID = "1514256094090760322";
+        const YT_VIDEO_ID = "zHUDPN570u8";
+        const BASE_VIEWS = 367;
+        let baseLikes = 89;
+        let isLiked = false;
+
+        let ytPlayer = null;
+        let isPlaying = false;
+        let isMuted = false;
+        let hasEntered = false;
+        let timerInterval = null;
+        let activityStartedAt = null;
+        let rawName = "khanhdang.";
+        let startAmbientDragon = null;
+
+        /* ---------- BACKGROUND VIDEO ---------- */
+        const bgVideo = document.getElementById("bgVideo");
+        if (bgVideo) {
+            bgVideo.play().catch(() => {});
+        }
+
+        /* ---------- TOAST ---------- */
+        const toastEl = document.getElementById("toast");
+        let toastTimer = null;
+        function showToast(msg) {
+            toastEl.textContent = msg;
+            toastEl.classList.add("show");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+        }
+
+        /* ---------- COPY DISCORD ---------- */
+        document.getElementById("copyDiscordBtn").addEventListener("click", () => {
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(DISCORD_ID).then(() => {
+                    showToast("Đã copy Discord ID: " + DISCORD_ID);
+                }).catch(() => showToast("ID: " + DISCORD_ID));
+            } else {
+                showToast("ID: " + DISCORD_ID);
+            }
+        });
+
+        /* ---------- SCRAMBLE NAME EFFECT ---------- */
+        const scrambleChars = "!<>-_\\/[]{}—=+*^?#________";
+        function scrambleText(el, targetText) {
+            let frame = 0;
+            const totalFrames = 26;
+            const interval = setInterval(() => {
+                let out = "";
+                for (let i = 0; i < targetText.length; i++) {
+                    if (i < (frame / totalFrames) * targetText.length) {
+                        out += targetText[i];
+                    } else {
+                        out += scrambleChars[Math.floor(Math.random() * scrambleChars.length)];
+                    }
+                }
+                el.textContent = out;
+                frame++;
+                if (frame > totalFrames) {
+                    el.textContent = targetText;
+                    clearInterval(interval);
+                }
+            }, 32);
+        }
+
+        const displayNameEl = document.getElementById("displayName");
+        displayNameEl.addEventListener("mouseenter", () => scrambleText(displayNameEl, rawName));
+
+        /* ---------- COUNT-UP EFFECT ---------- */
+        function animateCount(el, target) {
+            const duration = 1200;
+            const start = performance.now();
+            function step(now) {
+                const p = Math.min(1, (now - start) / duration);
+                const eased = 1 - Math.pow(1 - p, 3);
+                el.textContent = Math.round(target * eased).toLocaleString();
+                if (p < 1) requestAnimationFrame(step);
+            }
+            requestAnimationFrame(step);
+        }
+
+        /* ---------- LIKE TOGGLE ---------- */
+        function toggleLike() {
+            isLiked = !isLiked;
+            const topBtn = document.getElementById("topLikeBtn");
+            const topIcon = topBtn.querySelector("i");
+            const cardBtn = document.getElementById("heartBtn");
+            const cardIcon = cardBtn.querySelector("i");
+            const likesEl = document.getElementById("likesCount");
+
+            if (isLiked) {
+                baseLikes++;
+                topBtn.classList.add("liked");
+                topIcon.className = "fa-solid fa-heart";
+                cardIcon.className = "fa-solid fa-heart";
+                cardIcon.style.color = "#ef4444";
+                showToast("Cảm ơn đã thả tim ❤️");
+            } else {
+                baseLikes--;
+                topBtn.classList.remove("liked");
+                topIcon.className = "fa-regular fa-heart";
+                cardIcon.className = "fa-regular fa-heart";
+                cardIcon.style.color = "";
+            }
+            likesEl.textContent = baseLikes.toLocaleString();
+        }
+        document.getElementById("topLikeBtn").addEventListener("click", toggleLike);
+        document.getElementById("heartBtn").addEventListener("click", toggleLike);
+
+        /* ---------- HERO CLOCK UPDATER ---------- */
+        const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+        const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+        function updateClocks() {
+            const now = new Date();
+            let h = now.getHours() % 12;
+            h = h === 0 ? 12 : h;
+            const mm = String(now.getMinutes()).padStart(2, "0");
+            const ss = String(now.getSeconds()).padStart(2, "0");
+
+            document.getElementById("heroDate").textContent = `${days[now.getDay()]}, ${months[now.getMonth()]} ${now.getDate()}`;
+            document.getElementById("heroTimeMain").textContent = `${h}:${mm}`;
+            document.getElementById("heroSec").textContent = ss;
+
+            if (activityStartedAt) {
+                const elapsed = Math.max(0, Math.floor((Date.now() - activityStartedAt) / 1000));
+                const eh = String(Math.floor(elapsed / 3600)).padStart(2, "0");
+                const em = String(Math.floor((elapsed % 3600) / 60)).padStart(2, "0");
+                const es = String(elapsed % 60).padStart(2, "0");
+                document.getElementById("elapsedTime").textContent = `${eh}:${em}:${es}`;
+            }
+        }
+        updateClocks();
+        setInterval(updateClocks, 1000);
+
+        /* ---------- TAB TITLE TYPING ---------- */
+        const titleText = "khanhdang. | bio";
+        let tIdx = 0, tDel = false;
+        function animateTitle() {
+            document.title = titleText.substring(0, tIdx) || "k";
+            if (!tDel) {
+                tIdx++;
+                if (tIdx > titleText.length) {
+                    tDel = true;
+                    setTimeout(animateTitle, 2000);
+                    return;
+                }
+            } else {
+                tIdx--;
+                if (tIdx === 1) tDel = false;
+            }
+            setTimeout(animateTitle, tDel ? 110 : 200);
+        }
+        animateTitle();
+
+        /* ---------- DISCORD LANYARD API ---------- */
+        async function fetchDiscordData() {
+            try {
+                const res = await fetch(`https://api.lanyard.rest/v1/users/${DISCORD_ID}`).then(r => r.json());
+                if (!res.success || !res.data) return;
+
+                const data = res.data;
+                const user = data.discord_user;
+                rawName = user.global_name || user.username || rawName;
+                document.getElementById("statusUsername").textContent = rawName;
+                displayNameEl.textContent = rawName;
+
+                if (user.avatar) {
+                    const ext = user.avatar.startsWith("a_") ? "gif" : "png";
+                    const avUrl = `https://cdn.discordapp.com/avatars/${DISCORD_ID}/${user.avatar}.${ext}?size=256`;
+                    document.getElementById("userAvatar").src = avUrl;
+                    document.getElementById("smallAvatar").src = avUrl;
+                }
+
+                if (user.avatar_decoration_data) {
+                    const decoUrl = `https://cdn.discordapp.com/avatar-decoration-presets/${user.avatar_decoration_data.asset}.png`;
+                    const mainDeco = document.getElementById("userFrame");
+                    const smallDeco = document.getElementById("smallFrame");
+                    mainDeco.src = decoUrl;
+                    smallDeco.src = decoUrl;
+                    mainDeco.style.display = "block";
+                    smallDeco.style.display = "block";
+                }
+
+                const statusColors = { online: "#23a55a", idle: "#f0b232", dnd: "#f23f43", offline: "#747f8d" };
+                const dotColor = statusColors[data.discord_status] || "#747f8d";
+                document.getElementById("statusDot").style.background = dotColor;
+                document.getElementById("mainStatusDot").style.background = dotColor;
+
+                const actEl = document.getElementById("discordActivity");
+                const tagEl = document.getElementById("bioTagline");
+                const timerWrap = document.getElementById("activityTimer");
+
+                if (data.activities && data.activities.length > 0) {
+                    const custom = data.activities.find(a => a.type === 4);
+                    const game = data.activities.find(a => a.type !== 4);
+
+                    if (custom && custom.state) {
+                        tagEl.textContent = custom.state;
+                    }
+                    if (game) {
+                        actEl.textContent = `Playing ${game.name}`;
+                        if (game.timestamps && game.timestamps.start) {
+                            activityStartedAt = game.timestamps.start;
+                            timerWrap.style.display = "inline-flex";
+                        } else {
+                            activityStartedAt = null;
+                            timerWrap.style.display = "none";
+                        }
+                    } else if (custom && custom.state) {
+                        actEl.textContent = custom.state;
+                        activityStartedAt = null;
+                        timerWrap.style.display = "none";
+                    }
+                } else {
+                    actEl.textContent = "Chan Bố M đi";
+                    activityStartedAt = null;
+                    timerWrap.style.display = "none";
+                }
+            } catch (err) {
+                console.log("Lanyard error:", err);
+            }
+        }
+        fetchDiscordData();
+        setInterval(fetchDiscordData, 10000);
+
+        /* ---------- YOUTUBE PLAYER ---------- */
+        function onYouTubeIframeAPIReady() {
+            ytPlayer = new YT.Player("player", {
+                height: "0",
+                width: "0",
+                videoId: YT_VIDEO_ID,
+                playerVars: { autoplay: 0, controls: 0, loop: 1, playlist: YT_VIDEO_ID },
+                events: {
+                    onReady: (e) => {
+                        e.target.setVolume(80);
+                        if (hasEntered) e.target.playVideo();
+                    },
+                    onStateChange: onPlayerStateChange
+                }
+            });
+        }
+
+        function fmtSec(sec) {
+            sec = Math.max(0, Math.floor(sec || 0));
+            const m = Math.floor(sec / 60);
+            const s = sec % 60;
+            return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+        }
+
+        function onPlayerStateChange(event) {
+            const disc = document.getElementById("discImg");
+            const eq = document.getElementById("eqBars");
+            const icon = document.getElementById("playPauseIcon");
+            const stateTxt = document.getElementById("musicStateText");
+
+            if (event.data === YT.PlayerState.PLAYING) {
+                isPlaying = true;
+                disc.classList.add("playing");
+                eq.classList.add("playing");
+                icon.className = "fa-solid fa-pause";
+                stateTxt.textContent = "Đang phát nhạc";
+                startTimer();
+            } else {
+                isPlaying = false;
+                disc.classList.remove("playing");
+                eq.classList.remove("playing");
+                icon.className = "fa-solid fa-play";
+                stateTxt.textContent = "Đang tạm dừng";
+                clearInterval(timerInterval);
+            }
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                if (!ytPlayer || typeof ytPlayer.getCurrentTime !== "function") return;
+                const cur = ytPlayer.getCurrentTime();
+                const dur = ytPlayer.getDuration() || 1;
+                document.getElementById("curTime").textContent = fmtSec(cur);
+                document.getElementById("totTime").textContent = fmtSec(dur);
+                document.getElementById("progressBar").style.width = `${(cur / dur) * 100}%`;
+            }, 150);
+        }
+
+        function togglePlay() {
+            if (!ytPlayer || typeof ytPlayer.playVideo !== "function") return;
+            isPlaying ? ytPlayer.pauseVideo() : ytPlayer.playVideo();
+        }
+
+        function toggleMute() {
+            if (!ytPlayer || typeof ytPlayer.mute !== "function") return;
+            isMuted = !isMuted;
+            if (isMuted) {
+                ytPlayer.mute();
+                document.getElementById("audioIcon").className = "fa-solid fa-volume-xmark";
+                document.getElementById("muteMiniIcon").className = "fa-solid fa-volume-xmark";
+            } else {
+                ytPlayer.unMute();
+                document.getElementById("audioIcon").className = "fa-solid fa-volume-high";
+                document.getElementById("muteMiniIcon").className = "fa-solid fa-volume-high";
+            }
+        }
+
+        document.getElementById("playPauseBtn").addEventListener("click", togglePlay);
+        document.getElementById("discWrapper").addEventListener("click", togglePlay);
+        document.getElementById("audioBtn").addEventListener("click", toggleMute);
+        document.getElementById("muteMiniBtn").addEventListener("click", toggleMute);
+
+        document.getElementById("volRange").addEventListener("input", (e) => {
+            if (!ytPlayer || typeof ytPlayer.setVolume !== "function") return;
+            const v = Number(e.target.value);
+            ytPlayer.setVolume(v);
+            if (v === 0) {
+                ytPlayer.mute();
+                isMuted = true;
+                document.getElementById("audioIcon").className = "fa-solid fa-volume-xmark";
+                document.getElementById("muteMiniIcon").className = "fa-solid fa-volume-xmark";
+            } else {
+                ytPlayer.unMute();
+                isMuted = false;
+                document.getElementById("audioIcon").className = "fa-solid fa-volume-high";
+                document.getElementById("muteMiniIcon").className = "fa-solid fa-volume-high";
+            }
+        });
+
+        document.getElementById("prevBtn").addEventListener("click", () => {
+            if (ytPlayer && typeof ytPlayer.getCurrentTime === "function") {
+                ytPlayer.seekTo(Math.max(0, ytPlayer.getCurrentTime() - 10), true);
+            }
+        });
+        document.getElementById("nextBtn").addEventListener("click", () => {
+            if (ytPlayer && typeof ytPlayer.getCurrentTime === "function") {
+                ytPlayer.seekTo(ytPlayer.getCurrentTime() + 10, true);
+            }
+        });
+
+        document.getElementById("progressContainer").addEventListener("click", (e) => {
+            if (!ytPlayer || typeof ytPlayer.getDuration !== "function") return;
+            const rect = e.currentTarget.getBoundingClientRect();
+            const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+            ytPlayer.seekTo(ratio * ytPlayer.getDuration(), true);
+        });
+
+        /* ---------- CLICK TO ENTER ---------- */
+        const enterOverlay = document.getElementById("enterOverlay");
+        function enterBio() {
+            if (hasEntered) return;
+            hasEntered = true;
+            enterOverlay.classList.add("hide");
+            document.body.classList.add("entered");
+            setTimeout(() => { enterOverlay.style.display = "none"; }, 500);
+
+            if (bgVideo && bgVideo.style.display !== "none") {
+                bgVideo.play().catch(() => {});
+            }
+            if (typeof startAmbientDragon === "function") {
+                startAmbientDragon();
+            }
+
+            scrambleText(displayNameEl, rawName);
+            animateCount(document.getElementById("viewsCount"), BASE_VIEWS);
+            animateCount(document.getElementById("likesCount"), baseLikes);
+
+            if (ytPlayer && typeof ytPlayer.playVideo === "function") {
+                ytPlayer.playVideo();
+            }
+        }
+        enterOverlay.addEventListener("click", enterBio);
+        enterOverlay.addEventListener("touchstart", enterBio, { passive: true });
+
+        /* ---------- 3D TILT CARDS ---------- */
+        document.querySelectorAll(".tilt-card").forEach((card) => {
+            card.addEventListener("mousemove", (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = (e.clientX - rect.left) / rect.width - 0.5;
+                const y = (e.clientY - rect.top) / rect.height - 0.5;
+                card.style.transform = `perspective(1000px) rotateX(${(-y * 10).toFixed(2)}deg) rotateY(${(x * 10).toFixed(2)}deg) scale3d(1.015, 1.015, 1.015)`;
+            });
+            card.addEventListener("mouseleave", () => {
+                card.style.transform = "perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)";
+            });
+        });
+
+        /* ---------- FALLING PIXEL STARS BACKGROUND ---------- */
+        (() => {
+            const c = document.getElementById("snowCanvas");
+            const ctx = c.getContext("2d");
+            let w, h;
+            function resize() { w = c.width = innerWidth; h = c.height = innerHeight; }
+            resize();
+            addEventListener("resize", resize);
+
+            const dots = Array.from({ length: 85 }, () => ({
+                x: Math.random() * w,
+                y: Math.random() * h,
+                s: Math.random() * 2 + 1,
+                vy: Math.random() * 0.55 + 0.15,
+                vx: (Math.random() - 0.5) * 0.18,
+                a: Math.random() * 0.75 + 0.2
+            }));
+
+            function draw() {
+                if (hasEntered) {
+                    ctx.clearRect(0, 0, w, h);
+                    for (const d of dots) {
+                        d.y += d.vy;
+                        d.x += d.vx;
+                        if (d.y > h) { d.y = -4; d.x = Math.random() * w; }
+                        if (d.x > w) d.x = 0;
+                        if (d.x < 0) d.x = w;
+                        ctx.globalAlpha = d.a;
+                        ctx.fillStyle = "#ffffff";
+                        ctx.fillRect(d.x, d.y, d.s, d.s);
+                    }
+                }
+                requestAnimationFrame(draw);
+            }
+            draw();
+        })();
+
+        /* ---------- SPARKLING CURSOR TRAIL & CLICK BURST ---------- */
+        (() => {
+            const c = document.getElementById("fxCanvas");
+            const ctx = c.getContext("2d");
+            let w, h;
+            function resize() { w = c.width = innerWidth; h = c.height = innerHeight; }
+            resize();
+            addEventListener("resize", resize);
+
+            const sparks = [];
+            function addSpark(x, y, speed = 0.7, size = 2) {
+                if (!hasEntered) return;
+                if (sparks.length > 160) sparks.shift();
+                sparks.push({
+                    x, y,
+                    vx: (Math.random() - 0.5) * speed * 2,
+                    vy: (Math.random() - 0.5) * speed * 2,
+                    r: Math.random() * size + 0.8,
+                    life: 1,
+                    decay: 0.02 + Math.random() * 0.025
+                });
+            }
+
+            addEventListener("mousemove", (e) => {
+                addSpark(e.clientX, e.clientY, 0.5, 1.6);
+            });
+            addEventListener("click", (e) => {
+                for (let i = 0; i < 12; i++) {
+                    addSpark(e.clientX, e.clientY, 2.2, 2.4);
+                }
+            });
+
+            function loop() {
+                if (hasEntered || sparks.length > 0) {
+                    ctx.clearRect(0, 0, w, h);
+                    for (let i = sparks.length - 1; i >= 0; i--) {
+                        const s = sparks[i];
+                        s.x += s.vx;
+                        s.y += s.vy;
+                        s.life -= s.decay;
+                        if (s.life <= 0) {
+                            sparks.splice(i, 1);
+                            continue;
+                        }
+                        ctx.globalAlpha = s.life;
+                        ctx.fillStyle = "#ffffff";
+                        ctx.beginPath();
+                        ctx.arc(s.x, s.y, s.r * s.life, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                }
+                requestAnimationFrame(loop);
+            }
+            loop();
+        })();
+    </script>
+
+    <script>
+        /* ---------- RỒNG THẦN TỰ BAY LƯỢN QUANH TRANG BIO CHÍNH (CHỈ CHẠY SAU KHI CLICK TO ENTER) ---------- */
+        (function initBioAmbientDragon() {
+            const canvas = document.getElementById("bgDragonCanvas");
+            if (!canvas) return;
+            const ctx = canvas.getContext("2d");
+
+            let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+            function resize() {
+                w = window.innerWidth;
+                h = window.innerHeight;
+                canvas.width = Math.floor(w * dpr);
+                canvas.height = Math.floor(h * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+            resize();
+            window.addEventListener("resize", resize);
+
+            const SEG_COUNT = 62;
+            const SEG_LEN = 8.6;
+            const segments = [];
+            for (let i = 0; i < SEG_COUNT; i++) {
+                segments.push({ x: w * 0.12 - i * SEG_LEN, y: h * 0.2, angle: 0 });
+            }
+
+            let headVelX = 2.0, headVelY = 0;
+            let lastFrame = performance.now();
+            let started = false;
+            const mists = [];
+            const sparkles = [];
+
+            function bodyRadius(i) {
+                const t = i / (SEG_COUNT - 1);
+                if (i === 0) return 14;
+                if (t < 0.11) return 11 + Math.sin((t / 0.11) * Math.PI * 0.5) * 6.8;
+                return Math.max(1.2, 17.8 * Math.pow(1 - t, 1.12));
+            }
+
+            function drawSmoothCurve(pts, moveFirst) {
+                if (pts.length < 2) return;
+                if (moveFirst) ctx.moveTo(pts[0].x, pts[0].y);
+                else ctx.lineTo(pts[0].x, pts[0].y);
+                for (let i = 1; i < pts.length - 1; i++) {
+                    const mx = (pts[i].x + pts[i + 1].x) * 0.5;
+                    const my = (pts[i].y + pts[i + 1].y) * 0.5;
+                    ctx.quadraticCurveTo(pts[i].x, pts[i].y, mx, my);
+                }
+                const last = pts[pts.length - 1];
+                ctx.lineTo(last.x, last.y);
+            }
+
+            function drawFourStar(x, y, r, rot) {
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.rotate(rot);
+                ctx.beginPath();
+                ctx.moveTo(0, -r * 1.5);
+                ctx.quadraticCurveTo(0, 0, r * 1.5, 0);
+                ctx.quadraticCurveTo(0, 0, 0, r * 1.5);
+                ctx.quadraticCurveTo(0, 0, -r * 1.5, 0);
+                ctx.quadraticCurveTo(0, 0, 0, -r * 1.5);
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+            }
+
+            function spawnMist(x, y, angle, size, alpha) {
+                if (mists.length > 55) mists.shift();
+                const back = angle + Math.PI + (Math.random() - 0.5) * 0.9;
+                mists.push({
+                    x, y,
+                    vx: Math.cos(back) * (0.25 + Math.random() * 0.55),
+                    vy: Math.sin(back) * (0.25 + Math.random() * 0.55) - 0.12,
+                    r: size,
+                    life: 1,
+                    decay: 0.008 + Math.random() * 0.009,
+                    alpha
+                });
+            }
+
+            function spawnSpark(x, y, r) {
+                if (sparkles.length > 65) sparkles.shift();
+                sparkles.push({
+                    x: x + (Math.random() - 0.5) * 18,
+                    y: y + (Math.random() - 0.5) * 18,
+                    vx: (Math.random() - 0.5) * 0.35,
+                    vy: -0.15 - Math.random() * 0.35,
+                    r,
+                    life: 1,
+                    decay: 0.012 + Math.random() * 0.014,
+                    rot: Math.random() * Math.PI
+                });
+            }
+
+            function drawSilkRibbon(seg, side, len, width, time, phase) {
+                const a = seg.angle + Math.PI + side * 0.42;
+                const nx = Math.cos(seg.angle + Math.PI * 0.5);
+                const ny = Math.sin(seg.angle + Math.PI * 0.5);
+                const w1 = Math.sin(time * 3.1 + phase) * 18;
+                const w2 = Math.cos(time * 2.5 + phase * 1.3) * 28;
+                const sx = seg.x + nx * side * bodyRadius(10) * 0.4;
+                const sy = seg.y + ny * side * bodyRadius(10) * 0.4;
+                const c1x = sx + Math.cos(a) * len * 0.35 + nx * (w1 + side * 14);
+                const c1y = sy + Math.sin(a) * len * 0.35 + ny * (w1 + side * 14);
+                const c2x = sx + Math.cos(a) * len * 0.72 + nx * (w2 - side * 10);
+                const c2y = sy + Math.sin(a) * len * 0.72 + ny * (w2 - side * 10);
+                const ex = sx + Math.cos(a) * len + nx * w2 * 0.5;
+                const ey = sy + Math.sin(a) * len + ny * w2 * 0.5;
+
+                const grad = ctx.createLinearGradient(sx, sy, ex, ey);
+                grad.addColorStop(0, "rgba(240, 246, 255, 0.52)");
+                grad.addColorStop(0.5, "rgba(195, 212, 232, 0.28)");
+                grad.addColorStop(1, "rgba(195, 212, 232, 0)");
+
+                ctx.save();
+                ctx.lineCap = "round";
+                ctx.strokeStyle = grad;
+                ctx.lineWidth = width;
+                ctx.shadowColor = "rgba(210, 228, 255, 0.55)";
+                ctx.shadowBlur = 10;
+                ctx.beginPath();
+                ctx.moveTo(sx, sy);
+                ctx.bezierCurveTo(c1x, c1y, c2x, c2y, ex, ey);
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            function drawDragonLeg(seg, side, scale, time) {
+                const perp = seg.angle + side * (Math.PI * 0.58);
+                const sway = Math.sin(time * 2.4 + side * 1.6) * 0.14;
+                const sf = scale / 14;
+                const hipX = seg.x + Math.cos(perp) * scale * 0.52;
+                const hipY = seg.y + Math.sin(perp) * scale * 0.52;
+                const kneeA = perp + side * (0.42 + sway);
+                const kneeX = hipX + Math.cos(kneeA) * (24 * sf);
+                const kneeY = hipY + Math.sin(kneeA) * (24 * sf);
+                const footA = seg.angle + Math.PI + side * (0.55 - sway * 0.5);
+                const footX = kneeX + Math.cos(footA) * (20 * sf);
+                const footY = kneeY + Math.sin(footA) * (20 * sf);
+
+                ctx.save();
+                ctx.lineCap = "round";
+                ctx.lineJoin = "round";
+                ctx.shadowColor = "rgba(210, 228, 255, 0.65)";
+                ctx.shadowBlur = 14;
+
+                ctx.strokeStyle = "rgba(226, 234, 245, 0.85)";
+                ctx.lineWidth = Math.max(2.6, 5.2 * sf);
+                ctx.beginPath();
+                ctx.moveTo(hipX, hipY);
+                ctx.quadraticCurveTo(
+                    (hipX + kneeX) * 0.5 + Math.cos(perp) * 4,
+                    (hipY + kneeY) * 0.5 + Math.sin(perp) * 4,
+                    kneeX, kneeY
+                );
+                ctx.lineTo(footX, footY);
+                ctx.stroke();
+
+                ctx.strokeStyle = "rgba(255, 255, 255, 0.45)";
+                ctx.lineWidth = 1.6;
+                ctx.beginPath();
+                ctx.arc(footX, footY, 6.5 * sf, 0, Math.PI * 1.45);
+                ctx.stroke();
+
+                ctx.strokeStyle = "rgba(255, 255, 255, 0.92)";
+                ctx.lineWidth = 1.6;
+                for (let c = -1.5; c <= 1.5; c += 1) {
+                    const ca = footA + c * 0.36;
+                    ctx.beginPath();
+                    ctx.moveTo(footX, footY);
+                    ctx.quadraticCurveTo(
+                        footX + Math.cos(ca) * 7,
+                        footY + Math.sin(ca) * 7,
+                        footX + Math.cos(ca + c * 0.22) * 12.5,
+                        footY + Math.sin(ca + c * 0.22) * 12.5
+                    );
+                    ctx.stroke();
+                }
+                ctx.restore();
+            }
+
+            function drawSculptedHead(head, time) {
+                ctx.save();
+                ctx.translate(head.x, head.y);
+                ctx.rotate(head.angle);
+                if (Math.cos(head.angle) < 0) ctx.scale(1, -1);
+
+                ctx.lineCap = "round";
+                ctx.lineJoin = "round";
+
+                const maneBlades = [
+                    { y: -11, len: 42, ang: -0.38 },
+                    { y:  -5, len: 50, ang: -0.20 },
+                    { y:   1, len: 44, ang: -0.02 },
+                    { y:   7, len: 34, ang:  0.18 },
+                    { y:  12, len: 26, ang:  0.34 }
+                ];
+                ctx.shadowColor = "rgba(210, 228, 252, 0.65)";
+                ctx.shadowBlur = 14;
+                maneBlades.forEach((mb, idx) => {
+                    const sway = Math.sin(time * 3.4 + idx * 0.9) * 3.5;
+                    const mg = ctx.createLinearGradient(-4, mb.y, -4 - mb.len, mb.y + sway);
+                    mg.addColorStop(0, "rgba(242, 248, 255, 0.92)");
+                    mg.addColorStop(0.6, "rgba(182, 198, 220, 0.65)");
+                    mg.addColorStop(1, "rgba(148, 163, 184, 0.05)");
+                    ctx.fillStyle = mg;
+                    ctx.beginPath();
+                    ctx.moveTo(-4, mb.y - 4.5);
+                    ctx.quadraticCurveTo(
+                        -4 - mb.len * 0.52, mb.y - 8 + sway * 0.45,
+                        -4 - mb.len, mb.y + Math.sin(mb.ang) * mb.len + sway
+                    );
+                    ctx.quadraticCurveTo(
+                        -4 - mb.len * 0.44, mb.y + 5 + sway * 0.35,
+                        -6, mb.y + 5
+                    );
+                    ctx.closePath();
+                    ctx.fill();
+                });
+
+                for (let back = 1; back >= 0; back--) {
+                    const ox = back ? -7 : -3;
+                    const oy = back ? -13 : -10;
+                    const sc = back ? 0.85 : 1.08;
+                    const hg = ctx.createLinearGradient(ox, oy, ox - 48 * sc, oy - 22 * sc);
+                    hg.addColorStop(0, back ? "#d8bd84" : "#fff5d6");
+                    hg.addColorStop(0.55, back ? "#a8874a" : "#e2be76");
+                    hg.addColorStop(1, "rgba(175, 140, 74, 0.72)");
+                    ctx.strokeStyle = hg;
+                    ctx.shadowColor = "rgba(235, 200, 125, 0.75)";
+                    ctx.shadowBlur = back ? 6 : 12;
+
+                    ctx.lineWidth = back ? 2.6 : 3.5;
+                    ctx.beginPath();
+                    ctx.moveTo(ox, oy);
+                    ctx.bezierCurveTo(
+                        ox - 12 * sc, oy - 14 * sc,
+                        ox - 30 * sc, oy - 20 * sc,
+                        ox - 48 * sc, oy - 12 * sc
+                    );
+                    ctx.stroke();
+
+                    ctx.lineWidth = back ? 1.5 : 2.0;
+                    ctx.beginPath();
+                    ctx.moveTo(ox - 18 * sc, oy - 14 * sc);
+                    ctx.quadraticCurveTo(ox - 25 * sc, oy - 26 * sc, ox - 35 * sc, oy - 28 * sc);
+                    ctx.stroke();
+
+                    ctx.lineWidth = 1.4;
+                    ctx.beginPath();
+                    ctx.moveTo(ox - 31 * sc, oy - 17 * sc);
+                    ctx.quadraticCurveTo(ox - 38 * sc, oy - 25 * sc, ox - 45 * sc, oy - 24 * sc);
+                    ctx.stroke();
+                }
+
+                ctx.fillStyle = "rgba(148, 165, 190, 0.94)";
+                ctx.shadowColor = "rgba(195, 218, 248, 0.55)";
+                ctx.shadowBlur = 12;
+                ctx.beginPath();
+                ctx.moveTo(-6, 6.5);
+                ctx.lineTo(17, 13.5);
+                ctx.lineTo(29, 9.5);
+                ctx.lineTo(24, 6.8);
+                ctx.lineTo(6, 5.2);
+                ctx.lineTo(-6, 2.5);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.shadowBlur = 4;
+                ctx.fillStyle = "#ffffff";
+                ctx.beginPath();
+                ctx.moveTo(25, 7.6); ctx.lineTo(23.2, 3.0); ctx.lineTo(21.2, 7.2); ctx.closePath(); ctx.fill();
+                ctx.beginPath();
+                ctx.moveTo(27.5, -0.5); ctx.lineTo(25.2, 5.5); ctx.lineTo(22.8, 0); ctx.closePath(); ctx.fill();
+                ctx.beginPath();
+                ctx.moveTo(17.5, 0.8); ctx.lineTo(15.8, 4.8); ctx.lineTo(14.0, 1.2); ctx.closePath(); ctx.fill();
+
+                const skullGrad = ctx.createLinearGradient(36, -12, -16, 10);
+                skullGrad.addColorStop(0, "#ffffff");
+                skullGrad.addColorStop(0.45, "#dfe8f4");
+                skullGrad.addColorStop(0.85, "#96a6be");
+                skullGrad.addColorStop(1, "#5d6b82");
+                ctx.fillStyle = skullGrad;
+                ctx.shadowColor = "rgba(205, 224, 248, 0.78)";
+                ctx.shadowBlur = 22;
+
+                ctx.beginPath();
+                ctx.moveTo(38, -4.5);
+                ctx.lineTo(31, 1.6);
+                ctx.lineTo(11, 2.2);
+                ctx.lineTo(-4, 5.8);
+                ctx.lineTo(-15, 3.2);
+                ctx.lineTo(-11, -11);
+                ctx.lineTo(2, -14.8);
+                ctx.lineTo(11, -8.8);
+                ctx.lineTo(29, -8.0);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.strokeStyle = "rgba(255, 255, 255, 0.9)";
+                ctx.lineWidth = 1.4;
+                ctx.beginPath();
+                ctx.moveTo(35, -4.8);
+                ctx.lineTo(12, -7.2);
+                ctx.lineTo(2, -12.8);
+                ctx.stroke();
+
+                ctx.fillStyle = "rgba(248, 252, 255, 0.96)";
+                ctx.beginPath();
+                ctx.moveTo(10, -9.2);
+                ctx.lineTo(-2, -16.2);
+                ctx.lineTo(-8, -10.8);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.shadowBlur = 0;
+                ctx.fillStyle = "rgba(10, 15, 28, 0.95)";
+                ctx.beginPath();
+                ctx.moveTo(1.8, -8.8);
+                ctx.lineTo(11.8, -5.8);
+                ctx.lineTo(8.0, -3.2);
+                ctx.lineTo(1.0, -5.5);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.shadowColor = "#ffffff";
+                ctx.shadowBlur = 12;
+                ctx.fillStyle = "#e6f4ff";
+                ctx.beginPath();
+                ctx.moveTo(3.4, -7.6);
+                ctx.lineTo(10.0, -5.8);
+                ctx.lineTo(7.4, -4.1);
+                ctx.lineTo(2.6, -5.7);
+                ctx.closePath();
+                ctx.fill();
+
+                const w1 = Math.sin(time * 3.9) * 10;
+                const w2 = Math.cos(time * 2.9) * 18;
+                const wg = ctx.createLinearGradient(32, -2, -74, 18);
+                wg.addColorStop(0, "rgba(255, 255, 255, 0.95)");
+                wg.addColorStop(0.55, "rgba(205, 222, 242, 0.55)");
+                wg.addColorStop(1, "rgba(205, 222, 242, 0)");
+                ctx.strokeStyle = wg;
+                ctx.lineWidth = 1.75;
+                ctx.shadowColor = "rgba(210, 232, 255, 0.72)";
+                ctx.shadowBlur = 10;
+                ctx.beginPath();
+                ctx.moveTo(31, -2.5);
+                ctx.bezierCurveTo(12, 16 + w1 * 0.4, -26, 28 + w1, -74, 14 + w2);
+                ctx.stroke();
+
+                ctx.beginPath();
+                ctx.moveTo(32, -5.5);
+                ctx.bezierCurveTo(10, -18 - w1 * 0.3, -24, -30 - w1 * 0.8, -68, -22 - w2 * 0.7);
+                ctx.stroke();
+
+                ctx.shadowBlur = 0;
+                ctx.fillStyle = "rgba(18, 26, 40, 0.75)";
+                ctx.beginPath();
+                ctx.ellipse(31.2, -4.2, 1.8, 0.95, -0.35, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.restore();
+            }
+
+            function render(now) {
+                const dt = Math.min(0.05, Math.max(0.008, (now - lastFrame) * 0.001));
+                lastFrame = now;
+                const stepScale = dt * 60;
+                const time = now * 0.001;
+
+                const padX = Math.min(w * 0.43, 560);
+                const padY = Math.min(h * 0.39, 310);
+                const cx = w * 0.5;
+                const cy = h * 0.5;
+                const targetX = cx + Math.sin(time * 0.29) * padX + Math.sin(time * 0.71) * 58;
+                const targetY = cy + Math.cos(time * 0.23) * padY + Math.sin(time * 0.57) * 44;
+
+                const head = segments[0];
+                const dx = targetX - head.x;
+                const dy = targetY - head.y;
+
+                headVelX = (headVelX + dx * 0.009 * stepScale) * Math.pow(0.89, stepScale);
+                headVelY = (headVelY + dy * 0.009 * stepScale) * Math.pow(0.89, stepScale);
+                const spd = Math.hypot(headVelX, headVelY);
+                const maxSpd = 6.4;
+                if (spd > maxSpd) {
+                    headVelX = (headVelX / spd) * maxSpd;
+                    headVelY = (headVelY / spd) * maxSpd;
+                }
+                head.x += headVelX * stepScale;
+                head.y += headVelY * stepScale;
+
+                if (spd > 0.15) {
+                    const va = Math.atan2(headVelY, headVelX);
+                    let diff = va - head.angle;
+                    while (diff > Math.PI) diff -= Math.PI * 2;
+                    while (diff < -Math.PI) diff += Math.PI * 2;
+                    head.angle += diff * Math.min(1, 0.11 * stepScale);
+                }
+
+                for (let i = 1; i < SEG_COUNT; i++) {
+                    const prev = segments[i - 1];
+                    const cur = segments[i];
+                    const a = Math.atan2(prev.y - cur.y, prev.x - cur.x);
+                    cur.angle = a;
+                    const t = i / (SEG_COUNT - 1);
+                    const wave = Math.sin(time * 2.9 - i * 0.24) * 0.65 * Math.sin(t * Math.PI);
+                    cur.x = prev.x - Math.cos(a) * SEG_LEN + Math.cos(a + Math.PI * 0.5) * wave;
+                    cur.y = prev.y - Math.sin(a) * SEG_LEN + Math.sin(a + Math.PI * 0.5) * wave;
+                }
+
+                const tail = segments[SEG_COUNT - 1];
+                if (Math.random() < 0.26) spawnMist(tail.x, tail.y, tail.angle, 14 + Math.random() * 18, 0.24);
+                if (Math.random() < 0.16) {
+                    const rs = segments[Math.floor(Math.random() * 34)];
+                    spawnMist(rs.x, rs.y, rs.angle, 10 + Math.random() * 14, 0.14);
+                }
+                if (Math.random() < 0.35) {
+                    const sp = segments[Math.floor(Math.random() * SEG_COUNT)];
+                    spawnSpark(sp.x, sp.y, 1.4 + Math.random() * 2.4);
+                }
+
+                ctx.clearRect(0, 0, w, h);
+
+                for (let i = mists.length - 1; i >= 0; i--) {
+                    const m = mists[i];
+                    m.x += m.vx * stepScale;
+                    m.y += m.vy * stepScale;
+                    m.r += 0.12 * stepScale;
+                    m.life -= m.decay * stepScale;
+                    if (m.life <= 0) { mists.splice(i, 1); continue; }
+                    const mg = ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, m.r);
+                    mg.addColorStop(0, `rgba(220, 232, 248, ${(m.alpha * m.life).toFixed(3)})`);
+                    mg.addColorStop(1, "rgba(220, 232, 248, 0)");
+                    ctx.fillStyle = mg;
+                    ctx.beginPath();
+                    ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                drawSilkRibbon(segments[5], -1, 130, 2.2, time, 0);
+                drawSilkRibbon(segments[5], 1, 118, 2.0, time, 1.7);
+                drawSilkRibbon(segments[22], -1, 105, 1.7, time, 3.1);
+                drawSilkRibbon(segments[36], 1, 95, 1.5, time, 4.4);
+
+                drawDragonLeg(segments[12], -1, bodyRadius(12), time);
+                drawDragonLeg(segments[12], 1, bodyRadius(12), time);
+                drawDragonLeg(segments[35], -1, bodyRadius(35), time + 1.4);
+                drawDragonLeg(segments[35], 1, bodyRadius(35), time + 1.4);
+
+                const leftPts = [], rightPts = [];
+                for (let i = 0; i < SEG_COUNT; i++) {
+                    const s = segments[i];
+                    const r = bodyRadius(i);
+                    const px = Math.cos(s.angle + Math.PI * 0.5) * r;
+                    const py = Math.sin(s.angle + Math.PI * 0.5) * r;
+                    leftPts.push({ x: s.x + px, y: s.y + py });
+                    rightPts.push({ x: s.x - px, y: s.y - py });
+                }
+
+                ctx.save();
+                ctx.beginPath();
+                drawSmoothCurve(leftPts, true);
+                drawSmoothCurve(rightPts.slice().reverse(), false);
+                ctx.closePath();
+
+                const bodyGrad = ctx.createLinearGradient(head.x, head.y, tail.x, tail.y);
+                bodyGrad.addColorStop(0, "rgba(255, 255, 255, 0.96)");
+                bodyGrad.addColorStop(0.28, "rgba(218, 228, 240, 0.9)");
+                bodyGrad.addColorStop(0.62, "rgba(148, 163, 184, 0.68)");
+                bodyGrad.addColorStop(0.88, "rgba(110, 124, 148, 0.35)");
+                bodyGrad.addColorStop(1, "rgba(148, 163, 184, 0.04)");
+
+                ctx.fillStyle = bodyGrad;
+                ctx.shadowColor = "rgba(200, 220, 248, 0.55)";
+                ctx.shadowBlur = 22;
+                ctx.fill();
+
+                ctx.beginPath();
+                drawSmoothCurve(leftPts, true);
+                ctx.strokeStyle = "rgba(255, 255, 255, 0.45)";
+                ctx.lineWidth = 1.6;
+                ctx.stroke();
+                ctx.restore();
+
+                ctx.save();
+                ctx.lineCap = "round";
+                for (let i = 3; i < SEG_COUNT - 5; i++) {
+                    const s = segments[i];
+                    const t = i / (SEG_COUNT - 1);
+                    const r = bodyRadius(i);
+                    const alpha = Math.max(0.08, (1 - t) * 0.58);
+
+                    if (i % 2 === 0 && r > 3.6) {
+                        ctx.strokeStyle = `rgba(255, 255, 255, ${alpha.toFixed(2)})`;
+                        ctx.lineWidth = 1.25;
+                        ctx.beginPath();
+                        ctx.arc(s.x, s.y, r * 0.68, s.angle - 0.95, s.angle + 0.95);
+                        ctx.stroke();
+                    }
+
+                    if (i % 2 === 1 && r > 4.2) {
+                        ctx.strokeStyle = `rgba(24, 32, 48, ${(alpha * 0.52).toFixed(2)})`;
+                        ctx.lineWidth = 1.05;
+                        ctx.beginPath();
+                        ctx.arc(s.x, s.y, r * 0.5, s.angle + 1.9, s.angle + 4.38);
+                        ctx.stroke();
+                    }
+
+                    if (i % 3 === 0 && i < SEG_COUNT - 7) {
+                        const finLen = (1 - t) * 24 + 5;
+                        const sway = Math.sin(time * 3.8 - i * 0.34) * 0.24;
+                        const fa = s.angle + Math.PI + sway;
+                        ctx.fillStyle = `rgba(232, 240, 252, ${(alpha * 0.58).toFixed(2)})`;
+                        ctx.beginPath();
+                        ctx.moveTo(s.x, s.y);
+                        ctx.quadraticCurveTo(
+                            s.x + Math.cos(fa + 0.38) * finLen * 0.6,
+                            s.y + Math.sin(fa + 0.38) * finLen * 0.6,
+                            s.x + Math.cos(fa) * finLen,
+                            s.y + Math.sin(fa) * finLen
+                        );
+                        ctx.quadraticCurveTo(
+                            s.x + Math.cos(fa - 0.32) * finLen * 0.45,
+                            s.y + Math.sin(fa - 0.32) * finLen * 0.45,
+                            s.x - Math.cos(s.angle) * 6,
+                            s.y - Math.sin(s.angle) * 6
+                        );
+                        ctx.closePath();
+                        ctx.fill();
+                    }
+                }
+                ctx.restore();
+
+                ctx.save();
+                const ta = tail.angle + Math.PI;
+                for (let f = -2; f <= 2; f++) {
+                    const spread = f * 0.26;
+                    const wave = Math.sin(time * 4.2 + f * 1.1) * 14;
+                    const len = f === 0 ? 58 : (Math.abs(f) === 1 ? 42 : 28);
+                    const ex = tail.x + Math.cos(ta + spread) * len + Math.cos(ta + Math.PI * 0.5) * wave;
+                    const ey = tail.y + Math.sin(ta + spread) * len + Math.sin(ta + Math.PI * 0.5) * wave;
+                    const tg = ctx.createLinearGradient(tail.x, tail.y, ex, ey);
+                    tg.addColorStop(0, "rgba(240, 246, 255, 0.72)");
+                    tg.addColorStop(1, "rgba(210, 224, 242, 0)");
+                    ctx.strokeStyle = tg;
+                    ctx.lineWidth = f === 0 ? 5 : (Math.abs(f) === 1 ? 3 : 1.7);
+                    ctx.lineCap = "round";
+                    ctx.shadowColor = "rgba(205, 225, 252, 0.65)";
+                    ctx.shadowBlur = 12;
+                    ctx.beginPath();
+                    ctx.moveTo(tail.x, tail.y);
+                    ctx.quadraticCurveTo(
+                        tail.x + Math.cos(ta + spread * 0.45) * len * 0.5,
+                        tail.y + Math.sin(ta + spread * 0.45) * len * 0.5,
+                        ex, ey
+                    );
+                    ctx.stroke();
+                }
+                ctx.restore();
+
+                for (let i = sparkles.length - 1; i >= 0; i--) {
+                    const s = sparkles[i];
+                    s.x += s.vx * stepScale;
+                    s.y += s.vy * stepScale;
+                    s.rot += 0.02 * stepScale;
+                    s.life -= s.decay * stepScale;
+                    if (s.life <= 0) { sparkles.splice(i, 1); continue; }
+                    ctx.save();
+                    ctx.globalAlpha = s.life * 0.85;
+                    ctx.fillStyle = "#ffffff";
+                    ctx.shadowColor = "rgba(210, 232, 255, 0.9)";
+                    ctx.shadowBlur = 8;
+                    drawFourStar(s.x, s.y, s.r * s.life, s.rot);
+                    ctx.restore();
+                }
+
+                drawSculptedHead(head, time);
+                requestAnimationFrame(render);
+            }
+
+            startAmbientDragon = () => {
+                if (started) return;
+                started = true;
+                lastFrame = performance.now();
+                requestAnimationFrame(render);
+            };
+        })();
+    </script>
+
+    <script>
+        /* ---------- CHUYỂN ĐỘNG CHỮ NHẸ (CHỈ TRANSFORM + OPACITY, KHÔNG LAG) ---------- */
+        (function initLightEnterLetters() {
+            const container = document.getElementById("enterJump");
+            if (!container) return;
+            const phrase = container.textContent;
+            container.textContent = "";
+
+            const dirs = [
+                { fx: -120, fy: -85,  r: -22 },
+                { fx:  -30, fy: -120, r:  16 },
+                { fx: -110, fy:  65,  r: -18 },
+                { fx:   50, fy:  105, r:  18 },
+                { fx:  110, fy: -85,  r:  22 },
+                { fx:  -85, fy: -95,  r: -14 },
+                { fx:  120, fy:  70,  r:  16 },
+                { fx:  -90, fy:  90,  r: -20 },
+                { fx:   70, fy: -105, r:  14 },
+                { fx:  125, fy: -30,  r: -16 },
+                { fx:  -30, fy:  115, r:  18 },
+                { fx:  110, fy: -75,  r:  20 }
+            ];
+
+            let idx = 0;
+            for (let i = 0; i < phrase.length; i++) {
+                const ch = phrase[i];
+                const span = document.createElement("span");
+                span.className = "enter-char";
+                if (ch === " ") {
+                    span.classList.add("is-space");
+                    span.innerHTML = "&nbsp;";
+                    container.appendChild(span);
+                    continue;
+                }
+                const d = dirs[idx % dirs.length];
+                span.style.setProperty("--fx", d.fx + "px");
+                span.style.setProperty("--fy", d.fy + "px");
+                span.style.setProperty("--r", d.r + "deg");
+                span.style.setProperty("--d", (0.35 + idx * 0.11).toFixed(3) + "s");
+                span.textContent = ch;
+                container.appendChild(span);
+                idx++;
+            }
+        })();
+    </script>
+</body>
+</html>
