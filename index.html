@@ -32,12 +32,14 @@
         }
 
         /* CON TRỎ CHUỘT CHUẨN GỐC */
-        html, body, * {
-            cursor: url("https://r2.zyo.lol/cursor_5bc26070adfa.webp") 16 16, auto !important;
-        }
+        @media (hover: hover) and (pointer: fine) {
+            html, body, * {
+                cursor: url("https://r2.zyo.lol/cursor_5bc26070adfa.webp") 16 16, auto !important;
+            }
 
-        a, button, .audio-control, .like-pill, .disc-wrapper, .progress-container, .social-btn, #enterOverlay, .tilt-card {
-            cursor: url("https://r2.zyo.lol/cursor_5bc26070adfa.webp") 16 16, pointer !important;
+            a, button, .audio-control, .like-pill, .disc-wrapper, .progress-container, .social-btn, #enterOverlay, .tilt-card {
+                cursor: url("https://r2.zyo.lol/cursor_5bc26070adfa.webp") 16 16, pointer !important;
+            }
         }
 
         ::selection {
@@ -51,19 +53,18 @@
 
         body {
             font-family: 'Poppins', sans-serif;
-            min-height: 100vh;
+            min-height: 100dvh;
             background: transparent;
             color: #ffffff;
             overflow-x: hidden;
             position: relative;
         }
 
-        /* ---------------- VIDEO NỀN & LỚP HIỆU ỨNG (Z-INDEX DƯƠNG ĐỂ KHÔNG BỊ CHÌM) ---------------- */
         .bg-video {
             position: fixed;
             inset: 0;
             width: 100vw;
-            height: 100vh;
+            height: 100dvh;
             object-fit: cover;
             object-position: center;
             z-index: 0;
@@ -83,7 +84,7 @@
             position: fixed;
             inset: 0;
             width: 100vw;
-            height: 100vh;
+            height: 100dvh;
             pointer-events: none;
             z-index: 2;
         }
@@ -91,12 +92,11 @@
             position: fixed;
             inset: 0;
             width: 100vw;
-            height: 100vh;
+            height: 100dvh;
             pointer-events: none;
             z-index: 50;
         }
 
-        /* ---------------- MÀN HÌNH CLICK TO ENTER (TỐI ƯU NHẸ, KHÔNG LAG) ---------------- */
         #enterOverlay {
             position: fixed;
             inset: 0;
@@ -106,6 +106,7 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
+            padding: 16px;
             transition: opacity 0.45s ease, visibility 0.45s ease;
             user-select: none;
             -webkit-user-select: none;
@@ -122,15 +123,17 @@
             flex-direction: column;
             align-items: center;
             gap: 14px;
+            max-width: 100%;
         }
 
         .enter-jump {
             display: inline-flex;
             align-items: baseline;
             justify-content: center;
-            flex-wrap: nowrap;
+            flex-wrap: wrap;
+            max-width: 100%;
             font-family: 'Great Vibes', cursive;
-            font-size: clamp(54px, 9.2vw, 90px);
+            font-size: clamp(42px, 8.8vw, 90px);
             font-weight: 400;
             line-height: 1.15;
             color: #ffffff;
@@ -178,7 +181,6 @@
             color: rgba(255, 255, 255, 0.65);
         }
 
-        /* ---------------- THANH ĐIỀU KHIỂN ÂM LƯỢNG & TIM GÓC TRÁI ---------------- */
         .top-controls {
             position: fixed;
             top: 22px;
@@ -297,15 +299,14 @@
             box-shadow: 0 0 18px rgba(239, 68, 68, 0.35);
         }
 
-        /* ---------------- BỐ CỤC LOCK-SCREEN 2 CỘT ---------------- */
         .page-wrap {
-            min-height: 100vh;
+            min-height: 100dvh;
             width: 100%;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            padding: 80px 24px 86px;
+            padding: 80px 24px 96px;
             position: relative;
             z-index: 10;
         }
@@ -336,7 +337,6 @@
         .delay-3 { transition-delay: 0.28s; }
         .delay-4 { transition-delay: 0.38s; }
 
-        /* ---------------- CỘT TRÁI: ĐỒNG HỒ VAMPIRO ONE ---------------- */
         .lock-left {
             position: relative;
             display: flex;
@@ -572,7 +572,6 @@
             box-shadow: 0 0 20px rgba(255, 255, 255, 0.35);
         }
 
-        /* ---------------- CỘT PHẢI: WIDGET FEED ---------------- */
         .lock-feed {
             display: flex;
             flex-direction: column;
@@ -603,7 +602,6 @@
             box-shadow: 0 14px 36px rgba(0, 0, 0, 0.34), 0 0 20px rgba(255, 255, 255, 0.12);
         }
 
-        /* 1. MUSIC PLAYER CARD */
         .music-head {
             display: flex;
             align-items: center;
@@ -786,7 +784,6 @@
             box-shadow: 0 0 18px rgba(255, 255, 255, 0.65);
         }
 
-        /* 2. DISCORD PRESENCE CARD */
         .discord-card {
             display: flex;
             align-items: center;
@@ -890,13 +887,13 @@
             display: flex;
             align-items: center;
             gap: 8px;
+            flex-wrap: wrap;
             text-shadow: 0 1px 4px rgba(0, 0, 0, 0.88);
         }
 
-        /* ---------------- FOOTER STATS BAR ---------------- */
         .footer-bar {
             position: fixed;
-            bottom: 20px;
+            bottom: 16px;
             left: 0;
             right: 0;
             margin: 0 auto;
@@ -939,7 +936,6 @@
             font-weight: 500;
         }
 
-        /* TOAST NOTIFICATION */
         .toast {
             position: fixed;
             bottom: 72px;
@@ -973,43 +969,50 @@
             left: -9999px;
         }
 
-        /* RESPONSIVE */
         @media (max-width: 900px) {
+            .top-controls {
+                top: 14px;
+                left: 14px;
+            }
             .page-wrap {
-                padding: 86px 16px 90px;
+                padding: 76px 14px 86px;
             }
             .lock-layout {
                 grid-template-columns: 1fr;
                 max-width: 480px;
-                gap: 32px;
-                padding: 0 8px;
+                gap: 28px;
+                padding: 0 4px;
             }
             .lock-feed {
                 justify-self: center;
                 max-width: 100%;
+                gap: 16px;
+            }
+            .tilt-card {
+                padding: 20px 18px;
+                border-radius: 22px;
             }
             .hero-clock {
-                font-size: 82px;
-                margin-bottom: 20px;
+                font-size: 76px;
+                margin-bottom: 18px;
                 gap: 5px;
             }
             .hero-sec {
-                font-size: 26px;
+                font-size: 24px;
             }
             .footer-bar {
-                gap: 12px;
+                gap: 10px;
                 padding: 7px 14px;
-                font-size: 11.5px;
+                font-size: 11px;
             }
             .stat-loc {
-                padding: 0 10px;
+                padding: 0 8px;
             }
         }
     </style>
 </head>
 <body>
 
-    <!-- MÀN HÌNH CLICK TO ENTER (NHẸ, MƯỢT) -->
     <div id="enterOverlay">
         <div class="enter-stage">
             <div id="enterJump" class="enter-jump" aria-label="click to enter">click to enter</div>
@@ -1017,22 +1020,19 @@
             <div class="enter-sub">khanhdang.</div>
         </div>
     </div>
-    <!-- VIDEO NỀN ĐỘNG -->
+
     <video id="bgVideo" autoplay muted loop playsinline webkit-playsinline preload="auto" class="bg-video">
         <source src="https://r2.guns.lol/22a73018-e95e-4eeb-a679-6e1cb1abfc1f.mp4" type="video/mp4">
     </video>
     <div class="bg-overlay"></div>
 
-    <!-- CANVAS SAO PIXEL RƠI & HIỆU ỨNG CHUỘT -->
     <canvas id="snowCanvas"></canvas>
     <canvas id="fxCanvas"></canvas>
 
-    <!-- YOUTUBE IFRAME ẨN -->
     <div id="yt-player-container">
         <div id="player"></div>
     </div>
 
-    <!-- THANH ĐIỀU KHIỂN ÂM LƯỢNG & TIM -->
     <div class="top-controls">
         <div class="audio-control">
             <button class="audio-btn" id="audioBtn" title="Bật/Tắt nhạc">
@@ -1047,11 +1047,9 @@
         </button>
     </div>
 
-    <!-- NỘI DUNG CHÍNH 2 CỘT -->
     <main class="page-wrap">
         <div class="lock-layout">
 
-            <!-- CỘT TRÁI: CLOCK HERO VAMPIRO ONE + PROFILE -->
             <section class="lock-left">
                 <div class="hero-date reveal delay-1" id="heroDate">Thursday, December 17</div>
                 <div class="hero-clock reveal delay-1" id="heroClock"><span id="heroTimeMain">7:40</span><span class="hero-sec" id="heroSec">00</span></div>
@@ -1093,10 +1091,7 @@
                 </div>
             </section>
 
-            <!-- CỘT PHẢI: WIDGET FEED -->
             <section class="lock-feed">
-
-                <!-- WIDGET 1: MUSIC PLAYER -->
                 <div class="tilt-card reveal delay-2">
                     <div class="music-head">
                         <div class="disc-wrapper" id="discWrapper" title="Phát/Tạm dừng">
@@ -1138,7 +1133,6 @@
                     </div>
                 </div>
 
-                <!-- WIDGET 2: DISCORD PRESENCE LIVE (LANYARD) -->
                 <div class="tilt-card reveal delay-3">
                     <div class="discord-card">
                         <div class="dc-avatar-wrap">
@@ -1159,12 +1153,10 @@
                         </div>
                     </div>
                 </div>
-
             </section>
         </div>
     </main>
 
-    <!-- FOOTER BAR -->
     <footer class="footer-bar reveal delay-4">
         <span class="stat-item"><i class="fa-regular fa-eye"></i> <span id="viewsCount">367</span></span>
         <span class="stat-item stat-loc"><i class="fa-solid fa-location-dot"></i> Đồng Nai, Việt Nam</span>
@@ -1173,7 +1165,6 @@
 
     <div class="toast" id="toast">Đã sao chép!</div>
 
-    <!-- YOUTUBE IFRAME API -->
     <script src="https://www.youtube.com/iframe_api"></script>
     <script>
         const DISCORD_ID = "1514256094090760322";
@@ -1190,13 +1181,45 @@
         let activityStartedAt = null;
         let rawName = "khanhdang.";
 
-        /* ---------- BACKGROUND VIDEO ---------- */
-        const bgVideo = document.getElementById("bgVideo");
-        if (bgVideo) {
-            bgVideo.play().catch(() => {});
-        }
+        /* ---------- ÂM THANH CLICK "CÁCH" (GIỐNG ZYO.LOL) ---------- */
+        (() => {
+            const clickSoundUrl = "https://zyo.lol/template/audio/click/mouse-click.wav";
+            const clickSound = new Audio(clickSoundUrl);
+            clickSound.preload = "auto";
+            clickSound.volume = 0.7;
+            clickSound.load();
 
-        /* ---------- TOAST ---------- */
+            let audioCtx = null;
+            function playFallbackClick() {
+                try {
+                    const Ctx = window.AudioContext || window.webkitAudioContext;
+                    if (!Ctx) return;
+                    if (!audioCtx) audioCtx = new Ctx();
+                    if (audioCtx.state === "suspended") audioCtx.resume();
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = "triangle";
+                    osc.frequency.setValueAtTime(1650, audioCtx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(360, audioCtx.currentTime + 0.025);
+                    gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.03);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.032);
+                } catch (_) {}
+            }
+
+            document.addEventListener("pointerdown", (e) => {
+                if (e.target.closest('input[type="range"]')) return;
+                clickSound.currentTime = 0;
+                clickSound.play().catch(() => playFallbackClick());
+            }, { passive: true });
+        })();
+
+        const bgVideo = document.getElementById("bgVideo");
+        if (bgVideo) bgVideo.play().catch(() => {});
+
         const toastEl = document.getElementById("toast");
         let toastTimer = null;
         function showToast(msg) {
@@ -1206,7 +1229,6 @@
             toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
         }
 
-        /* ---------- COPY DISCORD ---------- */
         document.getElementById("copyDiscordBtn").addEventListener("click", () => {
             if (navigator.clipboard) {
                 navigator.clipboard.writeText(DISCORD_ID).then(() => {
@@ -1217,7 +1239,6 @@
             }
         });
 
-        /* ---------- SCRAMBLE NAME EFFECT ---------- */
         const scrambleChars = "!<>-_\\/[]{}—=+*^?#________";
         function scrambleText(el, targetText) {
             let frame = 0;
@@ -1225,11 +1246,9 @@
             const interval = setInterval(() => {
                 let out = "";
                 for (let i = 0; i < targetText.length; i++) {
-                    if (i < (frame / totalFrames) * targetText.length) {
-                        out += targetText[i];
-                    } else {
-                        out += scrambleChars[Math.floor(Math.random() * scrambleChars.length)];
-                    }
+                    out += i < (frame / totalFrames) * targetText.length
+                        ? targetText[i]
+                        : scrambleChars[Math.floor(Math.random() * scrambleChars.length)];
                 }
                 el.textContent = out;
                 frame++;
@@ -1243,7 +1262,6 @@
         const displayNameEl = document.getElementById("displayName");
         displayNameEl.addEventListener("mouseenter", () => scrambleText(displayNameEl, rawName));
 
-        /* ---------- COUNT-UP EFFECT ---------- */
         function animateCount(el, target) {
             const duration = 1200;
             const start = performance.now();
@@ -1256,7 +1274,6 @@
             requestAnimationFrame(step);
         }
 
-        /* ---------- LIKE TOGGLE ---------- */
         function toggleLike() {
             isLiked = !isLiked;
             const topBtn = document.getElementById("topLikeBtn");
@@ -1284,7 +1301,6 @@
         document.getElementById("topLikeBtn").addEventListener("click", toggleLike);
         document.getElementById("heartBtn").addEventListener("click", toggleLike);
 
-        /* ---------- HERO CLOCK UPDATER ---------- */
         const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
         const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
@@ -1310,7 +1326,6 @@
         updateClocks();
         setInterval(updateClocks, 1000);
 
-        /* ---------- TAB TITLE TYPING ---------- */
         const titleText = "khanhdang. | bio";
         let tIdx = 0, tDel = false;
         function animateTitle() {
@@ -1330,7 +1345,6 @@
         }
         animateTitle();
 
-        /* ---------- DISCORD LANYARD API ---------- */
         async function fetchDiscordData() {
             try {
                 const res = await fetch(`https://api.lanyard.rest/v1/users/${DISCORD_ID}`).then(r => r.json());
@@ -1372,9 +1386,7 @@
                     const custom = data.activities.find(a => a.type === 4);
                     const game = data.activities.find(a => a.type !== 4);
 
-                    if (custom && custom.state) {
-                        tagEl.textContent = custom.state;
-                    }
+                    if (custom && custom.state) tagEl.textContent = custom.state;
                     if (game) {
                         actEl.textContent = `Playing ${game.name}`;
                         if (game.timestamps && game.timestamps.start) {
@@ -1401,7 +1413,6 @@
         fetchDiscordData();
         setInterval(fetchDiscordData, 10000);
 
-        /* ---------- YOUTUBE PLAYER ---------- */
         function onYouTubeIframeAPIReady() {
             ytPlayer = new YT.Player("player", {
                 height: "0",
@@ -1519,7 +1530,6 @@
             ytPlayer.seekTo(ratio * ytPlayer.getDuration(), true);
         });
 
-        /* ---------- CLICK TO ENTER ---------- */
         const enterOverlay = document.getElementById("enterOverlay");
         function enterBio() {
             if (hasEntered) return;
@@ -1543,7 +1553,6 @@
         enterOverlay.addEventListener("click", enterBio);
         enterOverlay.addEventListener("touchstart", enterBio, { passive: true });
 
-        /* ---------- 3D TILT CARDS ---------- */
         document.querySelectorAll(".tilt-card").forEach((card) => {
             card.addEventListener("mousemove", (e) => {
                 const rect = card.getBoundingClientRect();
@@ -1556,7 +1565,6 @@
             });
         });
 
-        /* ---------- FALLING PIXEL STARS BACKGROUND ---------- */
         (() => {
             const c = document.getElementById("snowCanvas");
             const ctx = c.getContext("2d");
@@ -1593,7 +1601,6 @@
             draw();
         })();
 
-        /* ---------- SPARKLING CURSOR TRAIL & CLICK BURST ---------- */
         (() => {
             const c = document.getElementById("fxCanvas");
             const ctx = c.getContext("2d");
@@ -1616,13 +1623,9 @@
                 });
             }
 
-            addEventListener("mousemove", (e) => {
-                addSpark(e.clientX, e.clientY, 0.5, 1.6);
-            });
+            addEventListener("mousemove", (e) => addSpark(e.clientX, e.clientY, 0.5, 1.6));
             addEventListener("click", (e) => {
-                for (let i = 0; i < 12; i++) {
-                    addSpark(e.clientX, e.clientY, 2.2, 2.4);
-                }
+                for (let i = 0; i < 12; i++) addSpark(e.clientX, e.clientY, 2.2, 2.4);
             });
 
             function loop() {
@@ -1651,7 +1654,6 @@
     </script>
 
     <script>
-        /* ---------- CHUYỂN ĐỘNG CHỮ NHẸ (CHỈ TRANSFORM + OPACITY, KHÔNG LAG) ---------- */
         (function initLightEnterLetters() {
             const container = document.getElementById("enterJump");
             if (!container) return;
